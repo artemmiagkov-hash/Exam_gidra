@@ -1,1407 +1,1327 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" class="dark">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
-<title>Экзамен ИГиГГ — Инженерная геология и гидрогеология</title>
-<style>
-  :root {
-    --bg: #f6f8fa;
-    --surface: #ffffff;
-    --surface-2: #eef2f6;
-    --text: #1c2430;
-    --muted: #5b6777;
-    --border: #d6dde6;
-    --accent: #2f5d8a;
-    --accent-hover: #244a70;
-    --accent-soft: #e6eff8;
-    --note-bg: #fff4e0;
-    --note-border: #e5b869;
-    --note-text: #4a3512;
-    --ok: #2e7d4f;
-    --ok-soft: #e3f3ea;
-    --danger: #b43c3c;
-    --radius: 14px;
-    --shadow: 0 2px 10px rgba(20, 35, 55, 0.06);
-    --font-size: 15px;
-  }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Шпаргалка ОЭиЭл (31 вопрос)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Font: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Плавное раскрытие аккордеона */
+    .accordion-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.25s ease-out;
+    }
+    .accordion-item.open .accordion-content {
+      grid-template-rows: 1fr;
+    }
+    .accordion-inner {
+      overflow: hidden;
+    }
+    .accordion-item.open .chevron {
+      transform: rotate(180deg);
+    }
+    /* Подсветка формул */
+    .formula-block {
+      font-family: 'JetBrains Mono', monospace;
+    }
 
-  [data-theme="dark"] {
-    --bg: #0f141b;
-    --surface: #18202b;
-    --surface-2: #212b3a;
-    --text: #e6ecf2;
-    --muted: #98a6b8;
-    --border: #2c384a;
-    --accent: #5e9ad4;
-    --accent-hover: #7ab0e3;
-    --accent-soft: #1d2f44;
-    --note-bg: #2e2515;
-    --note-border: #8a6a32;
-    --note-text: #f3dfb8;
-    --ok: #4cb87a;
-    --ok-soft: #173324;
-    --danger: #e06c6c;
-    --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
-  }
-
-  /* Режим для часов (Samsung Galaxy Watch / AMOLED) */
-  body.watch-mode {
-    --bg: #000000;
-    --surface: #0a0a0a;
-    --surface-2: #141414;
-    --text: #ffffff;
-    --muted: #b0b8c4;
-    --border: #2a2a2a;
-    --accent: #6eb5ff;
-    --accent-hover: #90c8ff;
-    --accent-soft: #10243a;
-    --note-bg: #1c1508;
-    --note-border: #9e752c;
-    --note-text: #ffe6b3;
-    --ok: #5ce092;
-    --ok-soft: #0c2b19;
-    background: #000 !important;
-    font-size: var(--watch-font, 16px);
-  }
-
-  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  html, body {
-    margin: 0;
-    padding: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.55;
-    font-size: var(--font-size);
-    transition: background 0.2s ease, color 0.2s ease;
-  }
-
-  /* Шапка */
-  header.topbar {
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    background: var(--surface);
-    border-bottom: 1px solid var(--border);
-    box-shadow: var(--shadow);
-  }
-  .topbar-inner {
-    max-width: 1080px;
-    margin: 0 auto;
-    padding: 10px 14px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 10px;
-    justify-content: space-between;
-  }
-  .brand {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
-  .brand h1 {
-    margin: 0;
-    font-size: 1.05rem;
-    font-weight: 700;
-    color: var(--accent);
-    letter-spacing: -0.01em;
-  }
-  .progress-wrap {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 0.78rem;
-    color: var(--muted);
-  }
-  .progress-bar {
-    width: 110px;
-    height: 7px;
-    background: var(--surface-2);
-    border-radius: 99px;
-    overflow: hidden;
-    border: 1px solid var(--border);
-  }
-  .progress-fill {
-    height: 100%;
-    width: 0%;
-    background: var(--ok);
-    transition: width 0.25s ease;
-  }
-  .header-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    align-items: center;
-  }
-
-  /* Кнопки */
-  button, .btn {
-    appearance: none;
-    border: 1px solid var(--border);
-    background: var(--surface-2);
-    color: var(--text);
-    padding: 7px 12px;
-    border-radius: 10px;
-    font-size: 0.84rem;
-    font-weight: 600;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    transition: background 0.15s, border-color 0.15s, transform 0.08s;
-  }
-  button:hover { border-color: var(--accent); }
-  button:active { transform: scale(0.97); }
-  button.primary {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #fff;
-  }
-  button.primary:hover { background: var(--accent-hover); }
-  button.active {
-    background: var(--accent-soft);
-    border-color: var(--accent);
-    color: var(--accent);
-  }
-  button.ok-btn.active {
-    background: var(--ok-soft);
-    border-color: var(--ok);
-    color: var(--ok);
-  }
-
-  /* Вкладки */
-  nav.tabs {
-    max-width: 1080px;
-    margin: 0 auto;
-    padding: 0 14px 8px;
-    display: flex;
-    gap: 6px;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-  nav.tabs::-webkit-scrollbar { display: none; }
-  nav.tabs button {
-    white-space: nowrap;
-    padding: 6px 12px;
-    border-radius: 99px;
-    font-size: 0.82rem;
-    background: transparent;
-    border-color: transparent;
-  }
-  nav.tabs button.active {
-    background: var(--accent);
-    color: #fff;
-  }
-
-  /* Основной контейнер */
-  main {
-    max-width: 1080px;
-    margin: 0 auto;
-    padding: 16px 14px 80px;
-  }
-
-  /* Панель инструментов */
-  .toolbar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 14px;
-    align-items: center;
-  }
-  .search-box {
-    flex: 1 1 220px;
-    position: relative;
-  }
-  .search-box input {
-    width: 100%;
-    padding: 9px 12px 9px 34px;
-    border-radius: 10px;
-    border: 1px solid var(--border);
-    background: var(--surface);
-    color: var(--text);
-    font-size: 0.9rem;
-    outline: none;
-  }
-  .search-box input:focus { border-color: var(--accent); }
-  .search-icon {
-    position: absolute;
-    left: 11px;
-    top: 50%;
-    transform: translateY(-50%);
-    color: var(--muted);
-    font-size: 0.9rem;
-    pointer-events: none;
-  }
-
-  /* Карточки */
-  .card-list {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-  .card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
-    overflow: hidden;
-  }
-  .card.learned {
-    border-left: 4px solid var(--ok);
-  }
-  .card-header {
-    padding: 13px 15px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    cursor: pointer;
-    user-select: none;
-  }
-  .card-header:hover { background: var(--surface-2); }
-  .card-code {
-    font-weight: 800;
-    font-size: 0.78rem;
-    padding: 3px 8px;
-    border-radius: 8px;
-    background: var(--accent-soft);
-    color: var(--accent);
-    white-space: nowrap;
-  }
-  .card-title {
-    flex: 1;
-    font-weight: 700;
-    font-size: 0.98rem;
-  }
-  .card-chevron {
-    color: var(--muted);
-    font-size: 0.85rem;
-    transition: transform 0.2s;
-  }
-  .card.open .card-chevron { transform: rotate(180deg); }
-  .card-check {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    font-size: 0.78rem;
-    color: var(--muted);
-    padding: 4px 8px;
-    border-radius: 8px;
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    cursor: pointer;
-  }
-  .card-check input { accent-color: var(--ok); width: 16px; height: 16px; cursor: pointer; }
-  .card.learned .card-check {
-    background: var(--ok-soft);
-    border-color: var(--ok);
-    color: var(--ok);
-    font-weight: 600;
-  }
-  .card-body {
-    display: none;
-    padding: 0 16px 16px;
-    border-top: 1px solid var(--border);
-  }
-  .card.open .card-body { display: block; }
-  .card-body p { margin: 10px 0; }
-  .card-body ul { margin: 8px 0; padding-left: 20px; }
-  .card-body li { margin: 4px 0; }
-
-  /* Формулы и заметки */
-  .formula {
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    border-left: 4px solid var(--accent);
-    border-radius: 10px;
-    padding: 10px 13px;
-    margin: 10px 0;
-    font-family: "Cambria Math", "Times New Roman", Georgia, serif;
-    font-size: 1.03rem;
-    overflow-x: auto;
-  }
-  .note {
-    background: var(--note-bg);
-    border: 1px solid var(--note-border);
-    border-radius: 10px;
-    padding: 10px 13px;
-    margin: 10px 0;
-    color: var(--note-text);
-    font-size: 0.9rem;
-  }
-  .note strong { display: block; margin-bottom: 2px; }
-  .source {
-    font-size: 0.78rem;
-    color: var(--muted);
-    margin-top: 10px;
-    padding-top: 8px;
-    border-top: 1px dashed var(--border);
-  }
-
-  /* Таблицы */
-  .table-wrap { overflow-x: auto; margin: 10px 0; }
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.86rem;
-  }
-  th, td {
-    border: 1px solid var(--border);
-    padding: 7px 9px;
-    text-align: left;
-  }
-  th { background: var(--surface-2); font-weight: 700; }
-
-  /* SVG-схемы */
-  .svg-box {
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 10px;
-    margin: 10px 0;
-    text-align: center;
-  }
-  .svg-box svg {
-    width: 100%;
-    max-width: 460px;
-    height: auto;
-    display: block;
-    margin: 0 auto;
-  }
-  .svg-caption {
-    font-size: 0.78rem;
-    color: var(--muted);
-    margin-top: 6px;
-  }
-
-  /* Решение задачи */
-  .solution {
-    display: none;
-    margin-top: 10px;
-    padding: 12px;
-    border-radius: 10px;
-    background: var(--accent-soft);
-    border: 1px solid var(--accent);
-  }
-  .solution.open { display: block; }
-
-  /* Таймер и сетка */
-  .info-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 12px;
-  }
-  .panel {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 16px;
-    box-shadow: var(--shadow);
-  }
-  .countdown {
-    font-size: 1.9rem;
-    font-weight: 800;
-    color: var(--accent);
-    font-variant-numeric: tabular-nums;
-    margin: 8px 0;
-  }
-  .ticket-box {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    margin-top: 12px;
-  }
-  .timer-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 14px;
-    border-radius: 99px;
-    background: var(--accent-soft);
-    color: var(--accent);
-    font-weight: 800;
-    font-size: 1.2rem;
-    font-variant-numeric: tabular-nums;
-  }
-
-  /* ===== РЕЖИМ ДЛЯ ЧАСОВ ===== */
-  .watch-ui { display: none; }
-  body.watch-mode header.topbar,
-  body.watch-mode main,
-  body.watch-mode .desktop-only {
-    display: none !important;
-  }
-  body.watch-mode .watch-ui {
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
-    padding: 18% 12% 24%; /* Безопасные отступы для круглого экрана */
-    gap: 10px;
-    background: #000;
-    color: #fff;
-  }
-  .watch-top {
-    display: flex;
-    justify-content: center;
-    gap: 6px;
-    flex-wrap: wrap;
-  }
-  .watch-top button {
-    background: #141414;
-    border: 1px solid #333;
-    color: #fff;
-    padding: 6px 10px;
-    font-size: 0.78rem;
-    border-radius: 99px;
-  }
-  .watch-top button.active {
-    background: #6eb5ff;
-    color: #000;
-    border-color: #6eb5ff;
-  }
-  .watch-card {
-    background: #0a0a0a;
-    border: 1px solid #2a2a2a;
-    border-radius: 16px;
-    padding: 14px;
-  }
-  .watch-card-code {
-    color: #6eb5ff;
-    font-weight: 800;
-    font-size: 0.85em;
-    margin-bottom: 4px;
-  }
-  .watch-card-title {
-    font-weight: 800;
-    font-size: 1.05em;
-    margin-bottom: 8px;
-    line-height: 1.25;
-  }
-  .watch-card-content {
-    font-size: 0.95em;
-    line-height: 1.45;
-  }
-  .watch-card-content .note {
-    background: #1c1508;
-    border-color: #9e752c;
-    color: #ffe6b3;
-  }
-  .watch-card-content .formula {
-    background: #111;
-    border-color: #333;
-    border-left-color: #6eb5ff;
-    color: #fff;
-  }
-  .watch-nav {
-    display: flex;
-    gap: 8px;
-    justify-content: space-between;
-  }
-  .watch-nav button {
-    flex: 1;
-    justify-content: center;
-    padding: 12px 8px;
-    font-size: 0.95rem;
-    background: #181818;
-    border: 1px solid #383838;
-    color: #fff;
-    border-radius: 14px;
-  }
-  .watch-tools {
-    display: flex;
-    gap: 6px;
-    justify-content: center;
-    flex-wrap: wrap;
-    margin-top: 4px;
-  }
-  .watch-tools button {
-    padding: 6px 10px;
-    font-size: 0.78rem;
-    background: #111;
-    border: 1px solid #333;
-    color: #fff;
-    border-radius: 99px;
-  }
-  .watch-float-font {
-    position: fixed;
-    right: 8px;
-    top: 50%;
-    transform: translateY(-50%);
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    z-index: 90;
-  }
-  .watch-float-font button {
-    width: 34px;
-    height: 34px;
-    padding: 0;
-    justify-content: center;
-    border-radius: 50%;
-    background: rgba(25,25,25,0.88);
-    border: 1px solid #555;
-    color: #fff;
-    font-size: 0.75rem;
-    font-weight: 800;
-  }
-  .empty-state {
-    text-align: center;
-    padding: 30px;
-    color: var(--muted);
-    background: var(--surface);
-    border: 1px dashed var(--border);
-    border-radius: var(--radius);
-  }
-</style>
+    /* =====================================================================
+       РЕЖИМ ДЛЯ ЧАСОВ (AMOLED #000000, безопасные поля под круглый экран)
+       ===================================================================== */
+    body.watch-mode {
+      background-color: #000000 !important;
+      color: #f8fafc !important;
+      overflow: hidden;
+    }
+    body.watch-mode > header,
+    body.watch-mode > main,
+    body.watch-mode > footer {
+      display: none !important;
+    }
+    #watch-view {
+      display: none;
+    }
+    body.watch-mode #watch-view {
+      display: flex;
+      flex-direction: column;
+      height: 100dvh;
+      width: 100vw;
+      background-color: #000000;
+      color: #f8fafc;
+      /* Безопасные отступы, чтобы текст не обрезался на круглых часах */
+      padding: env(safe-area-inset-top, 10px) env(safe-area-inset-right, 14px) env(safe-area-inset-bottom, 10px) env(safe-area-inset-left, 14px);
+    }
+    /* Адаптация содержимого формул и таблиц внутри режима часов */
+    #watch-body .formula-block {
+      background-color: #0a0a0a !important;
+      border-color: #262626 !important;
+      color: #93c5fd !important;
+      font-size: 13px !important;
+      line-height: 1.45 !important;
+      padding: 8px 10px !important;
+      word-break: break-word;
+    }
+    #watch-body table {
+      font-size: 12px !important;
+    }
+    #watch-body th,
+    #watch-body td {
+      padding: 6px 8px !important;
+      background-color: #000000 !important;
+      color: #e2e8f0 !important;
+      border-color: #262626 !important;
+    }
+    #watch-body ul,
+    #watch-body ol {
+      padding-left: 1.1rem;
+    }
+    #watch-body svg {
+      max-width: 100%;
+      height: auto;
+      background: #0a0a0a;
+      border-radius: 12px;
+      border: 1px solid #262626;
+      padding: 4px;
+    }
+    #watch-body .exam-tip {
+      background-color: #1c1917 !important;
+      border-color: #78350f !important;
+      color: #fde68a !important;
+    }
+    #watch-body .example-box {
+      background-color: #052e16 !important;
+      border-color: #166534 !important;
+      color: #bbf7d0 !important;
+    }
+    /* Скрываем полосу прокрутки для более чистого вида на часах */
+    .watch-scroll::-webkit-scrollbar {
+      width: 3px;
+    }
+    .watch-scroll::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 9999px;
+    }
+  </style>
 </head>
-<body>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased transition-colors duration-200 min-h-screen">
 
-<!-- ===== ОБЫЧНЫЙ ИНТЕРФЕЙС ===== -->
-<header class="topbar">
-  <div class="topbar-inner">
-    <div class="brand">
-      <h1>Инженерная геология и гидрогеология</h1>
-      <div class="progress-wrap">
-        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
-        <span id="progressText">0 / 42 выучено (0%)</span>
-      </div>
-    </div>
-    <div class="header-actions">
-      <button id="watchToggleBtn" title="Режим для Samsung Galaxy Watch">⌚ Часы</button>
-      <button id="themeToggleBtn" title="Переключить тему">🌓 Тема</button>
-    </div>
-  </div>
-  <nav class="tabs" id="tabNav">
-    <button class="active" data-tab="sec1">I. Теория (16)</button>
-    <button data-tab="sec2">II. Гидрогеология (14)</button>
-    <button data-tab="formulas">Формулы (A–J)</button>
-    <button data-tab="tasks">Задачи (12)</button>
-    <button data-tab="ticket">🎲 Случайный билет</button>
-    <button data-tab="guide">Как писать</button>
-    <button data-tab="plan">План и таймер</button>
-  </nav>
-</header>
-
-<main>
-  <div class="toolbar" id="toolbar">
-    <div class="search-box">
-      <span class="search-icon">🔍</span>
-      <input type="text" id="searchInput" placeholder="Поиск по карточкам, терминам, формулам...">
-    </div>
-    <button id="expandAllBtn">Раскрыть все</button>
-    <button id="collapseAllBtn">Свернуть все</button>
-    <button id="onlyUnlearnedBtn" class="ok-btn">Только невыученные</button>
-  </div>
-
-  <div id="contentArea"></div>
-</main>
-
-<!-- ===== РЕЖИМ ДЛЯ ЧАСОВ ===== -->
-<div class="watch-ui" id="watchUI">
-  <div class="watch-float-font">
-    <button id="watchFontPlus" title="Крупнее">A+</button>
-    <button id="watchFontMinus" title="Мельче">A−</button>
-  </div>
-
-  <div class="watch-top" id="watchTabs">
-    <button data-wtab="sec1" class="active">I</button>
-    <button data-wtab="sec2">II</button>
-    <button data-wtab="formulas">ƒ</button>
-    <button data-wtab="tasks">Зад</button>
-    <button data-wtab="ticket">Бил</button>
-  </div>
-
-  <div class="watch-card" id="watchCard">
-    <div class="watch-card-code" id="watchCardCode">I.1</div>
-    <div class="watch-card-title" id="watchCardTitle">Загрузка...</div>
-    <div class="watch-card-content" id="watchCardContent"></div>
-  </div>
-
-  <div class="watch-nav">
-    <button id="watchPrevBtn">◀ Назад</button>
-    <button id="watchNextBtn">Вперёд ▶</button>
-  </div>
-
-  <div class="watch-tools">
-    <button id="watchAutoBtn">▶ Авто</button>
-    <button id="watchWakeBtn">💡 Не гасить</button>
-    <button id="watchLearnBtn">✓ Знаю</button>
-    <button id="watchExitBtn">✕ Выйти</button>
-  </div>
-</div>
-
-<script>
-// ==================== ДАННЫЕ ====================
-const SEC1_CARDS = [
-  {
-    id: "I.1",
-    code: "I.1",
-    title: "Предмет и задачи инженерной геологии. Состав и строение земной коры",
-    body: `
-      <p><b>Инженерная геология</b> — наука, изучающая верхнюю часть литосферы (земной коры) в связи с инженерно-строительной деятельностью человека.</p>
-      <ul>
-        <li><b>3 основные задачи:</b> оценка свойств грунтов, прогноз инженерно-геологических процессов, обоснование мероприятий по устойчивости сооружений.</li>
-        <li><b>Строение Земли:</b> ядро (внутреннее и внешнее), мантия (до 2900 км), земная кора (континентальная 35–70 км: осадочный, гранитный, базальтовый слои; океаническая 5–10 км: без гранитного слоя).</li>
-      </ul>
-      <div class="note"><strong>Пометка преподавателя:</strong>Обязательно указывать границу Мохоровичича (Мохо) между корой и мантией.</div>
-      <div class="source">Источник: Экзамен_ИГиГГ.html / разд. I</div>
-    `
-  },
-  {
-    id: "I.2",
-    code: "I.2",
-    title: "Геологические процессы: эндогенные и экзогенные",
-    body: `
-      <p><b>Эндогенные</b> (внутренняя энергия Земли): тектонические движения, землетрясения, магматизм, метаморфизм.</p>
-      <p><b>Экзогенные</b> (энергия Солнца и сила тяжести): выветривание, денудация, работа поверхностных и подземных вод, ветра, ледников, гравитационные процессы.</p>
-      <div class="table-wrap"><table>
-        <tr><th>Процесс</th><th>Источник</th><th>Пример для строительства</th></tr>
-        <tr><td>Эндогенный</td><td>Тепло недр</td><td>Сейсмичность, разломы</td></tr>
-        <tr><td>Экзогенный</td><td>Солнце, гравитация</td><td>Оползни, карст, размыв</td></tr>
-      </table></div>
-      <div class="source">Источник: Экзамен_ИГиГГ.html / разд. I</div>
-    `
-  },
-  {
-    id: "I.3a",
-    code: "I.3а",
-    title: "Породообразующие минералы и их физические свойства",
-    body: `
-      <p><b>Минерал</b> — природное химическое соединение или самородный элемент с определённой кристаллической структурой и составом.</p>
-      <ul>
-        <li><b>Главные свойства:</b> цвет, черта, блеск, спайность, излом, твёрдость (шкала Мооса 1–10), плотность, реакция с HCl (кальцит вскипает).</li>
-        <li><b>Классы:</b> силикаты (кварц, полевые шпаты, слюды), карбонаты (кальцит, доломит), сульфаты (гипс, ангидрит), галогениды (галит).</li>
-      </ul>
-      <div class="note"><strong>Пометка преподавателя:</strong>Знать эталоны шкалы Мооса: 1 — тальк, 2 — гипс, 3 — кальцит, 7 — кварц, 10 — алмаз.</div>
-      <div class="source">Источник: Экзамен_ИГиГГ.html / разд. I</div>
-    `
-  },
-  {
-    id: "I.3b",
-    code: "I.3б",
-    title: "Горные породы: генетическая классификация (магматические, осадочные, метаморфические)",
-    body: `
-      <ul>
-        <li><b>Магматические:</b> интрузивные (гранит, габбро — полнокристаллические) и эффузивные (базальт, андезит — мелкокристаллические/стекловатые).</li>
-        <li><b>Осадочные:</b> обломочные (песчаник, конгломерат, песок, глина), хемогенные (гипс, каменная соль), органогенные (известняк, мел, торф).</li>
-        <li><b>Метаморфические:</b> образованы при изменении P и T (мрамор из известняка, кварцит из песчаника, гнейс из гранита, сланцы).</li>
-      </ul>
-      <div class="source">Источник: Экзамен_ИГиГГ.html / разд. I</div>
-    `
-  },
-  {
-    id: "I.4",
-    code: "I.4",
-    title: "Возраст горных пород и геохронологическая шкала",
-    body: `
-      <p><b>Относительный возраст</b> — последовательность залегания (стратиграфия, руководящие окаменелости). <b>Абсолютный возраст</b> — в годах (радиометрический метод по распаду изотопов U, K, C-14).</p>
-      <p><b>Эры фанерозоя:</b> Палеозой (PZ) → Мезозой (MZ) → Кайнозой (KZ: палеоген, неоген, четвертичный Q).</p>
-      <div class="source">Источник: Экзамен_ИГиГГ.html / разд. I</div>
-    `
-  },
-  {
-    id: "I.5",
-    code: "I.5",
-    title: "Формы залегания горных пород. Элементы залегания",
-    body: `
-      <p>Элементы залегания пласта определяются горным компасом:</p>
-      <ul>
-        <li><b>Простирание</b> — линия пересечения пласта с горизонтальной плоскостью.</li>
-        <li><b>Падение</b> — направление наибольшего уклона пласта (перпендикулярно простиранию).</li>
-        <li><b>Угол падения (α)</b> — угол между плоскостью пласта и горизонталью.</li>
-      </ul>
-      <div class="svg-box">
-        <svg viewBox="0 0 360 150" xmlns="http://www.w3.org/2000/svg">
-          <rect x="0" y="0" width="360" height="150" fill="none"/>
-          <line x1="20" y1="40" x2="340" y2="40" stroke="currentColor" stroke-dasharray="4 4" stroke-width="1.5"/>
-          <polygon points="40,40 240,40 290,120 90,120" fill="#2f5d8a" fill-opacity="0.22" stroke="#2f5d8a" stroke-width="2"/>
-          <line x1="140" y1="40" x2="165" y2="80" stroke="#b43c3c" stroke-width="2.5"/>
-          <text x="148" y="32" font-size="12" fill="currentColor">Линия простирания</text>
-          <text x="172" y="78" font-size="12" fill="#b43c3c">Падение (α)</text>
-          <path d="M 240,40 A 25 25 0 0 1 253,61" fill="none" stroke="#2e7d4f" stroke-width="2"/>
-          <text x="258" y="57" font-size="12" fill="#2e7d4f">α</text>
-        </svg>
-        <div class="svg-caption">Схема элементов залегания наклонного пласта</div>
-      </div>
-      <div class="source">Источник: Экзамен_ИГиГГ.html / разд. I</div>
-    `
-  },
-  {
-    id: "I.6",
-    code: "I.6",
-    title: "Складчатые и разрывные нарушения (тектоника)",
-    body: `
-      <ul>
-        <li><b>Складки (пликат.):</b> антиклиналь (выпуклая вверх, в ядре древние породы) и синклиналь (вогнутая вниз, в ядре молодые породы).</li>
-        <li><b>Разрывы (дизъюнкт.):</b> сброс (висячее крыло опущено), взброс (висячее крыло поднято), сдвиг (горизонтальное смещение).</li>
-      </ul>
-      <div class="source">Источник: Экзамен_ИГиГГ.html / разд. I</div>
-    `
-  },
-  {
-    id: "I.7",
-    code: "I.7",
-    title: "Выветривание горных пород и его инженерно-геологическое значение",
-    body: `
-      <p><b>Типы:</b> физическое (температурное, морозное), химическое (окисление, растворение, гидролиз, гидратация), биологическое.</p>
-      <p>Снижает прочность пород, увеличивает трещиноватость и водопроницаемость, формирует кору выветривания (элювий).</p>
-      <div class="source">Источник: Экзамен_ИГиГГ.html / разд. I</div>
-    `
-  },
-  {
-    id: "I.8",
-    code: "I.8",
-    title: "Классификация грунтов по ГОСТ 25100",
-    body: `
-      <p><b>Два класса грунтов:</b></p>
-      <ul>
-        <li><b>Скальные</b> (с жёсткими структурными связями — кристаллизационными и цементационными): скальные, полускальные.</li>
-        <li><b>Дисперсные</b> (без жёстких связей): крупнообломочные, пески, пылевато-глинистые (супеси, суглинки, глины).</li>
-      </ul>
-      <div class="note"><strong>Пометка преподавателя:</strong>Помнить разграничение по числу пластичности I<sub>p</sub>: супесь 1–7, суглинок 7–17, глина &gt; 17.</div>
-      <div class="source">Источник: Экзамен_ИГиГГ.html / разд. I</div>
-    `
-  },
-  {
-    id: "I.9",
-    code: "I.9",
-    title: "Гранулометрический состав дисперсных грунтов",
-    body: `
-      <p>Относительное содержание частиц разного диаметра (% по массе). Методы: ситовой анализ (частицы &gt; 0,1 мм) и ареометрический/пипеточный (&lt; 0,1 мм).</p>
-      <div class="formula">C<sub>u</sub> = d<sub>60</sub> / d<sub>10</sub> &nbsp;— коэффициент неоднородности песка</div>
-      <p>Если C<sub>u</sub> &lt; 3 — песок однородный; C<sub>u</sub> ≥ 3 — неоднородный.</p>
-      <div class="source">Источник: Экзамен_ИГиГГ.html / разд. I</div>
-    `
-  },
-  {
-    id: "I.10",
-    code: "I.10",
-    title: "Физические свойства грунтов (плотность, пористость, влажность)",
-    body: `
-      <div class="formula">ρ = m / V &nbsp;|&nbsp; ρ<sub>d</sub> = ρ / (1 + w) &nbsp;|&nbsp; e = (ρ<sub>s</sub> / ρ<sub>d</sub>) − 1 &nbsp;|&nbsp; n = e / (1 + e)</div>
-      <p><b>Степень влажности:</b> S<sub>r</sub> = (w · ρ<sub>s</sub>) / (e · ρ<sub>w</sub>). При S<sub>r</sub> ≤ 0,5 — маловлажный; 0,5–0,8 — влажный; &gt; 0,8 — насыщенный водой.</p>
-      <div class="source">Источник: Экзамен_ИГиГГ.html / разд. I</div>
-    `
-  },
-  {
-    id: "I.11",
-    code: "I.11",
-    title: "Водные свойства грунтов. Консистенция глинистых грунтов",
-    body: `
-      <p>Водные свойства: влагоёмкость, водопроницаемость, размягчаемость, набухание, усадка, просадочность.</p>
-      <div class="formula">I<sub>p</sub> = w<sub>L</sub> − w<sub>p</sub> &nbsp;&nbsp;|&nbsp;&nbsp; I<sub>L</sub> = (w − w<sub>p</sub>) / I<sub>p</sub></div>
-      <p>По I<sub>L</sub> глинистые грунты делятся на: твёрдые (&lt;0), полутвёрдые (0–0,25), тугопластичные (0,25–0,5), мягкопластичные (0,5–0,75), текучепластичные (0,75–1), текучие (&gt;1).</p>
-      <div class="source">Источник: Экзамен_ИГиГГ.html / разд. I</div>
-    `
-  },
-  {
-    id: "I.12",
-    code: "I.12",
-    title: "Механические свойства грунтов: прочность и деформируемость",
-    body: `
-      <p><b>Закон Кулона (прочность на сдвиг):</b></p>
-      <div class="formula">τ = σ · tg φ + c</div>
-      <p>Где φ — угол внутреннего трения, c — удельное сцепление, σ — нормальное напряжение.</p>
-      <p><b>Деформируемость:</b> характеризуется модулем деформации E (МПа) и коэффициентом сжимаемости m<sub>0</sub> по компрессионной кривой.</p>
-      <div class="source">Источник: Экзамен_ИГиГГ.html / разд. I</div>
-    `
-  },
-  {
-    id: "I.13",
-    code: "I.13",
-    title: "Особые грунты (лёссы, набухающие, заторфованные, вечномёрзлые)",
-    body: `
-      <ul>
-        <li><b>Просадочные (лёссы):</b> при замачивании под нагрузкой дают резкую дополнительную осадку (ε<sub>sl</sub> ≥ 0,01).</li>
-        <li><b>Набухающие:</b> увеличивают объём при увлажнении и дают усадку при высыхании.</li>
-        <li><b>Мёрзлые грунты:</b> опасны пучением при промерзании и осадкой при оттаивании.</li>
-      </ul>
-      <div class="source">Источник: Экзамен_ИГиГГ.html / разд. I</div>
-    `
-  },
-  {
-    id: "I.14",
-    code: "I.14",
-    title: "Инженерно-геологические изыскания: стадии и методы",
-    body: `
-      <p>Основные методы: инженерно-геологическая съёмка, бурение и горные выработки, полевые испытания (штампы, статическое/динамическое зондирование), лабораторные испытания, геофизика, стационарные наблюдения.</p>
-      <div class="source">Источник: Экзамен_ИГиГГ.html / разд. I</div>
-    `
-  },
-  {
-    id: "I.15",
-    code: "I.15",
-    title: "Инженерно-геологическая документация и отчётность",
-    body: `
-      <p>Итоговый отчёт содержит: текстовую часть, каталоги выработок, колонки скважин, инженерно-геологические разрезы с выделением ИГЭ (инженерно-геологических элементов), карты и таблицы нормативных/расчётных характеристик грунтов.</p>
-      <div class="source">Источник: Экзамен_ИГиГГ.html / разд. I</div>
-    `
-  }
-];
-
-const SEC2_CARDS = [
-  {
-    id: "II.1",
-    code: "II.1",
-    title: "Виды воды в горных породах и их свойства",
-    body: `
-      <p>Парообразная, химически связанная (кристаллизационная), физически связанная (прочно- и рыхлосвязанная), свободная (гравитационная и капиллярная), твёрдая (лёд).</p>
-      <p>Для гидрогеологии и расчёта притоков главную роль играет <b>гравитационная вода</b>.</p>
-      <div class="source">Источник: Экзамен_ИГиГГ.html / разд. II</div>
-    `
-  },
-  {
-    id: "II.2",
-    code: "II.2",
-    title: "Коллекторы и водоупоры. Гидрогеологический разрез",
-    body: `
-      <p><b>Водоносный горизонт</b> — проницаемый слой породы, насыщенный гравитационной водой. <b>Водоупор</b> — практически непроницаемая порода (глина, нетрещиноватый гранит).</p>
-      <div class="source">Источник: Экзамен_ИГиГГ.html / разд. II</div>
-    `
-  },
-  {
-    id: "II.3",
-    code: "II.3",
-    title: "Классификация подземных вод по условиям залегания",
-    body: `
-      <ul>
-        <li><b>Верховодка:</b> временные воды в зоне аэрации на линзах водоупоров.</li>
-        <li><b>Грунтовые воды:</b> первый от поверхности постоянный безнапорный горизонт.</li>
-        <li><b>Межпластовые (напорные / артезианские):</b> залегают между двумя водоупорами, имеют пьезометрический уровень выше кровли.</li>
-      </ul>
-      <div class="source">Источник: Экзамен_ИГиГГ.html / разд. II</div>
-    `
-  },
-  {
-    id: "II.4",
-    code: "II.4",
-    title: "Физические свойства и химический состав подземных вод",
-    body: `
-      <p>Минерализация (пресные &lt; 1 г/л, солоноватые 1–10, солёные 10–50, рассолы &gt; 50 г/л), жёсткость (Ca²⁺, Mg²⁺), pH, агрессивность к бетону и металлам (общекислотная, углекислая, сульфатная, магнезиальная, выщелачивающая).</p>
-      <div class="source">Источник: Экзамен_ИГиГГ.html / разд. II</div>
-    `
-  },
-  {
-    id: "II.5",
-    code: "II.5",
-    title: "Закон Дарси. Коэффициент фильтрации и гидравлический градиент",
-    body: `
-      <div class="formula">v = k · i = k · (ΔH / L) &nbsp;&nbsp;|&nbsp;&nbsp; Q = k · i · F</div>
-      <p>Где <b>v</b> — скорость фильтрации (м/сут), <b>k</b> — коэффициент фильтрации (м/сут), <b>i</b> — гидравлический градиент, <b>F</b> — площадь поперечного сечения потока.</p>
-      <div class="svg-box">
-        <svg viewBox="0 0 360 130" xmlns="http://www.w3.org/2000/svg">
-          <line x1="30" y1="100" x2="330" y2="100" stroke="currentColor" stroke-width="2"/>
-          <line x1="70" y1="30" x2="70" y2="100" stroke="#2f5d8a" stroke-width="3"/>
-          <line x1="270" y1="65" x2="270" y2="100" stroke="#2f5d8a" stroke-width="3"/>
-          <line x1="70" y1="30" x2="270" y2="65" stroke="#2f5d8a" stroke-width="2" stroke-dasharray="5 3"/>
-          <line x1="70" y1="65" x2="270" y2="65" stroke="#b43c3c" stroke-width="1.5" stroke-dasharray="3 3"/>
-          <text x="50" y="24" font-size="12" fill="currentColor">H₁</text>
-          <text x="275" y="65" font-size="12" fill="currentColor">H₂</text>
-          <text x="155" y="118" font-size="12" fill="currentColor">L</text>
-          <text x="45" y="52" font-size="12" fill="#b43c3c">ΔH</text>
-        </svg>
-        <div class="svg-caption">Напор H₁, H₂ и гидравлический градиент i = ΔH / L</div>
-      </div>
-      <div class="source">Источник: Экзамен_ИГиГГ.html / разд. II</div>
-    `
-  },
-  {
-    id: "II.6",
-    code: "II.6",
-    title: "Движение подземных вод к совершенным и несовершенным скважинам",
-    body: `
-      <p><b>Формула Дюпюи (напорный горизонт):</b></p>
-      <div class="formula">Q = (2π · k · m · S) / ln(R / r<sub>0</sub>)</div>
-      <p><b>Формула Дюпюи (безнапорный горизонт):</b></p>
-      <div class="formula">Q = π · k · (H² − h²) / ln(R / r<sub>0</sub>)</div>
-      <div class="source">Источник: Экзамен_ИГиГГ.html / разд. II</div>
-    `
-  },
-  {
-    id: "II.7",
-    code: "II.7",
-    title: "Водопонижение и дренаж в строительстве и подземных выработках",
-    body: `
-      <p>Способы защиты котлованов и тоннелей: открытый водоотлив, иглофильтры, вакуумное водопонижение, глубинные скважины, барражные стены и инъекционные завесы.</p>
-      <div class="source">Источник: Экзамен_ИГиГГ.html / разд. II</div>
-    `
-  },
-  {
-    id: "II.8=II.12",
-    code: "II.8 = II.12",
-    title: "Откачки воды, определение k и радиуса влияния R (объединённый вопрос)",
-    body: `
-      <p>Опытно-фильтрационные работы (ОФР): одиночные и кустовые откачки, наливы в шурфы и скважины. По результатам строят график S(t) и вычисляют водопроводимость T = k·m и радиус влияния R (например, по Кусакину: <b>R = 10·S·√k</b>).</p>
-      <div class="note"><strong>Важно:</strong>Вопросы II.8 и II.12 объединены в один билетный блок.</div>
-      <div class="source">Источник: Экзамен_ИГиГГ.html / разд. II</div>
-    `
-  },
-  {
-    id: "II.9",
-    code: "II.9",
-    title: "Суффозия и плывуны",
-    body: `
-      <p><b>Суффозия</b> — вынос мелких частиц грунта фильтрационным потоком (при i &gt; i<sub>кр</sub>). <b>Плывуны</b> — водонасыщенные пески/супеси, переходящие в текучее состояние.</p>
-      <div class="formula">i<sub>кр</sub> = (ρ<sub>s</sub> − ρ<sub>w</sub>) / (ρ<sub>w</sub> · (1 + e))</div>
-      <div class="source">Источник: Экзамен_ИГиГГ.html / разд. II</div>
-    `
-  },
-  {
-    id: "II.10",
-    code: "II.10",
-    title: "Карст и инженерная защита от него",
-    body: `
-      <p><b>Карст</b> — растворение горных пород (известняк, доломит, гипс, соль) подземными водами с образованием пустот, воронок и провалов. Меры защиты: обход опасных зон, тампонаж, глубокое заложение свай, перекрытие воронок ж/б плитами.</p>
-      <div class="source">Источник: Экзамен_ИГиГГ.html / разд. II</div>
-    `
-  },
-  {
-    id: "II.11",
-    code: "II.11",
-    title: "Оползни: причины, типы и меры борьбы",
-    body: `
-      <p>Причины: подрезка склона, увлажнение и снижение сцепления c, сейсмические толчки, пригрузка бровки. Меры: дренаж, террасирование, подпорные стены, анкеры, контрбанкеты.</p>
-      <div class="source">Источник: Экзамен_ИГиГГ.html / разд. II</div>
-    `
-  },
-  {
-    id: "II.13",
-    code: "II.13",
-    title: "Устойчивость горных выработок и подземных сооружений",
-    body: `
-      <p>Зависит от прочности пород, трещиноватости, напряжённого состояния массива, притока воды и типа крепи. При оценке используют коэффициент крепости по Протодьяконову f ≈ σ<sub>сж</sub> / 10 (в МПа).</p>
-      <div class="source">Источник: Экзамен_ИГиГГ.html / разд. II</div>
-    `
-  },
-  {
-    id: "II.14",
-    code: "II.14",
-    title: "Сейсмические явления и сейсмическое микрорайонирование",
-    body: `
-      <p>Интенсивность землетрясений оценивается по 12-балльной шкале MSK-64. Обводнённые рыхлые грунты увеличивают сейсмичность на 1–2 балла по сравнению со скальным основанием.</p>
-      <div class="source">Источник: Экзамен_ИГиГГ.html / разд. II</div>
-    `
-  },
-  {
-    id: "II.15",
-    code: "II.15",
-    title: "Охрана подземных вод и экологический мониторинг",
-    body: `
-      <p>Зоны санитарной охраны (3 пояса), противофильтрационные экраны, контроль уровня и химического состава воды по наблюдательным скважинам.</p>
-      <div class="source">Источник: Экзамен_ИГиГГ.html / разд. II</div>
-    `
-  }
-];
-
-const FORMULAS = [
-  { id: "F.A", code: "A", title: "Плотность и сухой грунт", body: `<div class="formula">ρ = m / V &nbsp;|&nbsp; ρ<sub>d</sub> = ρ / (1 + w)</div><p>m — масса, V — объём, w — природная влажность (в долях ед.).</p>` },
-  { id: "F.B", code: "B", title: "Пористость и коэффициент пористости", body: `<div class="formula">e = (ρ<sub>s</sub> − ρ<sub>d</sub>) / ρ<sub>d</sub> &nbsp;|&nbsp; n = e / (1 + e)</div><p>ρ<sub>s</sub> — плотность частиц грунта.</p>` },
-  { id: "F.C", code: "C", title: "Степень влажности", body: `<div class="formula">S<sub>r</sub> = (w · ρ<sub>s</sub>) / (e · ρ<sub>w</sub>)</div><p>ρ<sub>w</sub> = 1 г/см³.</p>` },
-  { id: "F.D", code: "D", title: "Число пластичности и показатель текучести", body: `<div class="formula">I<sub>p</sub> = w<sub>L</sub> − w<sub>p</sub> &nbsp;|&nbsp; I<sub>L</sub> = (w − w<sub>p</sub>) / I<sub>p</sub></div><p>w<sub>L</sub> — граница текучести, w<sub>p</sub> — граница раскатывания.</p>` },
-  { id: "F.E", code: "E", title: "Неоднородность гранулометрического состава", body: `<div class="formula">C<sub>u</sub> = d<sub>60</sub> / d<sub>10</sub></div><p>d<sub>60</sub>, d<sub>10</sub> — диаметры частиц, меньше которых 60% и 10% массы грунта.</p>` },
-  { id: "F.F", code: "F", title: "Закон Кулона (прочность на сдвиг)", body: `<div class="formula">τ = σ · tg φ + c</div><p>φ — угол внутреннего трения, c — удельное сцепление.</p>` },
-  { id: "F.G", code: "G", title: "Закон Дарси", body: `<div class="formula">v = k · i &nbsp;|&nbsp; i = ΔH / L &nbsp;|&nbsp; Q = k · i · F</div><p>k — коэффициент фильтрации, F — площадь сечения.</p>` },
-  { id: "F.H", code: "H", title: "Приток к скважине (Дюпюи)", body: `<div class="formula">Напорн.: Q = 2πkmS / ln(R/r₀)<br>Безнап.: Q = πk(H²−h²) / ln(R/r₀)</div><p>S — понижение, R — радиус влияния, r₀ — радиус скважины.</p>` },
-  { id: "F.I", code: "I", title: "Критический градиент суффозии", body: `<div class="formula">i<sub>кр</sub> = (ρ<sub>s</sub> − ρ<sub>w</sub>) / (ρ<sub>w</sub> · (1 + e))</div><p>Условие отсутствия выпора/суффозии: i &lt; i<sub>кр</sub>.</p>` },
-  { id: "F.J", code: "J", title: "Крепость по Протодьяконову", body: `<div class="formula">f ≈ σ<sub>сж</sub> / 10 &nbsp;(σ<sub>сж</sub> в МПа)</div><p>Используется при расчёте устойчивости подземных выработок.</p>` }
-];
-
-const TASKS = [
-  { id: "T.1", code: "З.1", title: "Определить плотность сухого грунта", q: "ρ = 1,92 г/см³, w = 0,20. Найти ρ_d.", a: "ρ_d = 1,92 / (1 + 0,20) = <b>1,60 г/см³</b>." },
-  { id: "T.2", code: "З.2", title: "Найти коэффициент пористости e", q: "ρ_s = 2,68 г/см³, ρ_d = 1,60 г/см³. Найти e и n.", a: "e = (2,68 / 1,60) − 1 = <b>0,675</b>; n = 0,675 / 1,675 = <b>0,403 (40,3%)</b>." },
-  { id: "T.3", code: "З.3", title: "Степень влажности S_r", q: "w = 0,18, ρ_s = 2,65, e = 0,65. Найти S_r.", a: "S_r = (0,18 · 2,65) / (0,65 · 1) = <b>0,73</b> (влажный грунт)." },
-  { id: "T.4", code: "З.4", title: "Определить вид глинистого грунта", q: "w_L = 0,34, w_p = 0,21, w = 0,28. Найти I_p и I_L.", a: "I_p = 0,34 − 0,21 = <b>0,13 (суглинок)</b>; I_L = (0,28 − 0,21) / 0,13 = <b>0,54 (мягкопластичный)</b>." },
-  { id: "T.5", code: "З.5", title: "Коэффициент неоднородности песка", q: "d_60 = 0,8 мм, d_10 = 0,2 мм. Оценить однородность.", a: "C_u = 0,8 / 0,2 = <b>4,0 ≥ 3</b> (песок неоднородный)." },
-  { id: "T.6", code: "З.6", title: "Сопротивление сдвигу по Кулону", q: "σ = 200 кПа, φ = 26° (tg 26° ≈ 0,488), c = 15 кПа. Найти τ.", a: "τ = 200 · 0,488 + 15 = <b>112,6 кПа</b>." },
-  { id: "T.7", code: "З.7", title: "Скорость фильтрации по Дарси", q: "k = 5 м/сут, ΔH = 4 м, L = 100 м. Найти i и v.", a: "i = 4 / 100 = 0,04; v = 5 · 0,04 = <b>0,20 м/сут</b>." },
-  { id: "T.8", code: "З.8", title: "Расход подземного потока", q: "k = 8 м/сут, i = 0,02, F = 50 м². Найти Q.", a: "Q = 8 · 0,02 · 50 = <b>8 м³/сут</b>." },
-  { id: "T.9", code: "З.9", title: "Дебит напорной скважины", q: "k = 6 м/сут, m = 10 м, S = 4 м, R = 100 м, r_0 = 0,1 м (ln 1000 ≈ 6,91). Найти Q.", a: "Q = (2 · 3,14 · 6 · 10 · 4) / 6,91 ≈ <b>218 м³/сут</b>." },
-  { id: "T.10", code: "З.10", title: "Радиус влияния по Кусакину", q: "S = 5 м, k = 9 м/сут. Найти R.", a: "R = 10 · 5 · √9 = <b>150 м</b>." },
-  { id: "T.11", code: "З.11", title: "Критический градиент суффозии", q: "ρ_s = 2,65 г/см³, ρ_w = 1,0, e = 0,65. Найти i_кр.", a: "i_кр = (2,65 − 1) / (1 · 1,65) = <b>1,00</b>." },
-  { id: "T.12", code: "З.12", title: "Коэффициент крепости по Протодьяконову", q: "Предел прочности известняка на одноосное сжатие σ_сж = 80 МПа. Найти f.", a: "f = 80 / 10 = <b>8</b> (крепкая порода)." }
-];
-
-const ALL_ITEMS_COUNT = SEC1_CARDS.length + SEC2_CARDS.length + TASKS.length;
-
-// ==================== СОСТОЯНИЕ ====================
-let state = {
-  tab: "sec1",
-  onlyUnlearned: false,
-  search: "",
-  learned: JSON.parse(localStorage.getItem("igigg_learned") || "{}"),
-  theme: localStorage.getItem("igigg_theme") || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"),
-  watchTab: "sec1",
-  watchIndex: 0,
-  watchFont: parseInt(localStorage.getItem("igigg_watch_font") || "16", 10)
-};
-
-let autoScrollTimer = null;
-let wakeLock = null;
-let ticketTimer = null;
-let ticketSeconds = 30 * 60;
-let currentTicket = null;
-
-// ==================== ИНИЦИАЛИЗАЦИЯ ====================
-function applyTheme() {
-  document.documentElement.setAttribute("data-theme", state.theme);
-  localStorage.setItem("igigg_theme", state.theme);
-}
-
-function saveLearned() {
-  localStorage.setItem("igigg_learned", JSON.stringify(state.learned));
-  updateProgress();
-}
-
-function updateProgress() {
-  const keys = [...SEC1_CARDS, ...SEC2_CARDS, ...TASKS].map(x => x.id);
-  const done = keys.filter(k => state.learned[k]).length;
-  const pct = Math.round((done / ALL_ITEMS_COUNT) * 100);
-  document.getElementById("progressFill").style.width = pct + "%";
-  document.getElementById("progressText").textContent = `${done} / ${ALL_ITEMS_COUNT} выучено (${pct}%)`;
-}
-
-function generateTicket() {
-  const q1 = SEC1_CARDS[Math.floor(Math.random() * SEC1_CARDS.length)];
-  const q2 = SEC2_CARDS[Math.floor(Math.random() * SEC2_CARDS.length)];
-  const t = TASKS[Math.floor(Math.random() * TASKS.length)];
-  currentTicket = { q1, q2, t };
-  ticketSeconds = 30 * 60;
-  clearInterval(ticketTimer);
-  render();
-  if (document.body.classList.contains("watch-mode")) renderWatch();
-}
-
-function formatMMSS(sec) {
-  const m = String(Math.floor(sec / 60)).padStart(2, "0");
-  const s = String(sec % 60).padStart(2, "0");
-  return `${m}:${s}`;
-}
-
-function renderCardHTML(item, isTask = false) {
-  const isLearned = !!state.learned[item.id];
-  const label = isTask ? "решил сам" : "выучил";
-  const bodyContent = isTask
-    ? `<p><b>Условие:</b> ${item.q}</p><button class="primary" onclick="this.nextElementSibling.classList.toggle('open')">Показать / скрыть решение</button><div class="solution">${item.a}</div>`
-    : item.body;
-  return `
-    <article class="card ${isLearned ? "learned" : ""}" data-id="${item.id}">
-      <div class="card-header" onclick="toggleCard(event, '${item.id}')">
-        <span class="card-code">${item.code}</span>
-        <span class="card-title">${item.title}</span>
-        <label class="card-check" onclick="event.stopPropagation()">
-          <input type="checkbox" ${isLearned ? "checked" : ""} onchange="toggleLearned('${item.id}', this.checked)">
-          <span>${label}</span>
-        </label>
-        <span class="card-chevron">▼</span>
-      </div>
-      <div class="card-body">${bodyContent}</div>
-    </article>
-  `;
-}
-
-function toggleCard(e, id) {
-  const card = e.currentTarget.closest(".card");
-  if (card) card.classList.toggle("open");
-}
-
-function toggleLearned(id, val) {
-  state.learned[id] = val;
-  saveLearned();
-  render();
-}
-
-function matchesSearch(item) {
-  if (!state.search) return true;
-  const hay = (item.code + " " + item.title + " " + (item.body || "") + " " + (item.q || "")).toLowerCase();
-  return hay.includes(state.search.toLowerCase());
-}
-
-function render() {
-  const area = document.getElementById("contentArea");
-  const toolbar = document.getElementById("toolbar");
-  const showToolbar = ["sec1", "sec2", "formulas", "tasks"].includes(state.tab);
-  toolbar.style.display = showToolbar ? "flex" : "none";
-
-  document.querySelectorAll("#tabNav button").forEach(btn => {
-    btn.classList.toggle("active", btn.dataset.tab === state.tab);
-  });
-  document.getElementById("onlyUnlearnedBtn").classList.toggle("active", state.onlyUnlearned);
-
-  if (state.tab === "sec1" || state.tab === "sec2") {
-    const src = state.tab === "sec1" ? SEC1_CARDS : SEC2_CARDS;
-    const filtered = src.filter(x => (!state.onlyUnlearned || !state.learned[x.id]) && matchesSearch(x));
-    area.innerHTML = filtered.length
-      ? `<div class="card-list">${filtered.map(x => renderCardHTML(x, false)).join("")}</div>`
-      : `<div class="empty-state">Ничего не найдено. Попробуйте сбросить поиск или фильтр.</div>`;
-  } else if (state.tab === "formulas") {
-    const filtered = FORMULAS.filter(matchesSearch);
-    area.innerHTML = filtered.length
-      ? `<div class="card-list">${filtered.map(f => `
-          <article class="card open">
-            <div class="card-header"><span class="card-code">${f.code}</span><span class="card-title">${f.title}</span></div>
-            <div class="card-body">${f.body}</div>
-          </article>`).join("")}</div>`
-      : `<div class="empty-state">Формулы не найдены.</div>`;
-  } else if (state.tab === "tasks") {
-    const filtered = TASKS.filter(x => (!state.onlyUnlearned || !state.learned[x.id]) && matchesSearch(x));
-    area.innerHTML = filtered.length
-      ? `<div class="card-list">${filtered.map(x => renderCardHTML(x, true)).join("")}</div>`
-      : `<div class="empty-state">Задачи не найдены.</div>`;
-  } else if (state.tab === "ticket") {
-    if (!currentTicket) generateTicket();
-    area.innerHTML = `
-      <div class="panel">
-        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;">
+  <!-- Фиксированная верхняя панель -->
+  <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 py-3 space-y-3">
+      <!-- Верхняя строка: заголовок, счётчик прогресса, переключатель темы -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold text-sm shadow-sm">
+            Ω
+          </div>
           <div>
-            <h2 style="margin:0 0 4px;">Случайный экзаменационный билет</h2>
-            <span style="color:var(--muted);font-size:0.88rem;">2 вопроса (раздел I + раздел II) и 1 практическая задача</span>
-          </div>
-          <div style="display:flex;gap:8px;align-items:center;">
-            <span class="timer-pill" id="ticketTimerDisplay">${formatMMSS(ticketSeconds)}</span>
-            <button class="primary" onclick="startTicketTimer()">▶ Старт 30 мин</button>
-            <button onclick="generateTicket()">🎲 Новый билет</button>
+            <h1 class="text-lg sm:text-xl font-bold tracking-tight leading-tight">
+              Шпаргалка ОЭиЭл <span class="text-slate-500 dark:text-slate-400 font-medium text-base">(31 вопрос)</span>
+            </h1>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Основы электротехники и электроники</p>
           </div>
         </div>
-        <div class="ticket-box">
-          ${renderCardHTML(currentTicket.q1, false)}
-          ${renderCardHTML(currentTicket.q2, false)}
-          ${renderCardHTML(currentTicket.t, true)}
+
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- Счётчик выученных вопросов -->
+          <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800/70">
+            <span class="text-xs sm:text-sm font-semibold text-emerald-700 dark:text-emerald-300" id="progress-text">
+              Выучено: 0 / 31
+            </span>
+          </div>
+
+          <!-- Переключатель режима для часов -->
+          <button id="watch-mode-toggle" type="button" aria-label="Режим для часов" title="Режим для часов (AMOLED)"
+            class="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-slate-900 text-white hover:bg-slate-800 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-700 text-xs sm:text-sm font-medium transition">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="7" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3l2 1.5M9 2h6m-6 20h6" />
+            </svg>
+            <span class="hidden sm:inline">Часы</span>
+          </button>
+
+          <!-- Переключатель светлой / тёмной темы -->
+          <button id="theme-toggle" type="button" aria-label="Переключить тему"
+            class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
+            <!-- Иконка солнца (показывается в тёмной теме) -->
+            <svg id="icon-sun" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m8.66-9h-1M4.34 12h-1m15.07-6.07l-.7.7M6.34 17.66l-.7.7m12.73 0l-.7-.7M6.34 6.34l-.7-.7M12 7a5 5 0 100 10 5 5 0 000-10z" />
+            </svg>
+            <!-- Иконка луны (показывается в светлой теме) -->
+            <svg id="icon-moon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z" />
+            </svg>
+          </button>
         </div>
       </div>
-    `;
-  } else if (state.tab === "guide") {
-    area.innerHTML = `
-      <div class="info-grid">
-        <div class="panel">
-          <h3>Как отвечать на отлично</h3>
-          <ul>
-            <li><b>Определение → классификация → схема → формула → инженерный смысл.</b></li>
-            <li>Всегда подписывайте единицы измерения (м/сут, кПа, г/см³, доли ед.).</li>
-            <li>Если забыли точное число — дайте качественную оценку и покажите знание метода расчёта.</li>
-            <li>Рисуйте схемы карандашом крупно и аккуратно (разрез, напор, пласт).</li>
+
+      <!-- Полоса прогресса -->
+      <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+        <div id="progress-bar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 0%"></div>
+      </div>
+
+      <!-- Поиск и кнопки управления -->
+      <div class="flex flex-col sm:flex-row gap-2">
+        <div class="relative flex-1">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 10a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <input id="search-input" type="search" placeholder="Поиск по вопросам и ответам (например: Кирхгоф, резонанс, диод)..."
+            class="w-full pl-9 pr-4 py-2 text-sm rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 placeholder:text-slate-400" />
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="expand-all" type="button"
+            class="px-3 py-2 text-xs sm:text-sm font-medium rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition">
+            Развернуть все
+          </button>
+          <button id="collapse-all" type="button"
+            class="px-3 py-2 text-xs sm:text-sm font-medium rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition">
+            Свернуть все
+          </button>
+        </div>
+      </div>
+
+      <!-- Вкладки фильтрации -->
+      <nav class="flex flex-wrap gap-2" aria-label="Фильтр по категориям">
+        <button data-filter="all" class="filter-tab px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition bg-blue-600 text-white">
+          Все (31)
+        </button>
+        <button data-filter="cat1" class="filter-tab px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700">
+          Категория 1: Постоянный ток (14)
+        </button>
+        <button data-filter="cat2" class="filter-tab px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700">
+          Категория 2: Переменный ток и электроника (17)
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Основной контент -->
+  <main class="max-w-5xl mx-auto px-4 py-6">
+    <div id="questions-container" class="space-y-3"></div>
+    <div id="empty-state" class="hidden text-center py-12">
+      <p class="text-slate-500 dark:text-slate-400 text-base">Ничего не найдено по вашему запросу.</p>
+    </div>
+  </main>
+
+  <footer class="max-w-5xl mx-auto px-4 py-6 text-center text-xs text-slate-400 dark:text-slate-500">
+    Прогресс изучения сохраняется автоматически в браузере (localStorage).
+  </footer>
+
+  <!-- =====================================================================
+       ИНТЕРФЕЙС РЕЖИМА ДЛЯ ЧАСОВ
+       ===================================================================== -->
+  <section id="watch-view" aria-label="Режим для часов">
+    <!-- Верхняя компактная панель: счётчик, фильтр и кнопка выхода -->
+    <div class="shrink-0 flex flex-col items-center gap-1.5 pt-2 pb-1.5 px-4 border-b border-neutral-800">
+      <div class="w-full max-w-[320px] flex items-center justify-between gap-2">
+        <span id="watch-counter" class="text-sm font-bold text-white tracking-tight">1 / 31</span>
+        <span id="watch-badge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-neutral-900 text-neutral-300 border border-neutral-700">Кат. 1</span>
+        <button id="watch-exit-btn" type="button" aria-label="Выйти из режима часов"
+          class="px-2.5 py-1 rounded-full bg-neutral-900 hover:bg-neutral-800 border border-neutral-700 text-[11px] font-semibold text-neutral-200 transition">
+          Выход
+        </button>
+      </div>
+      <!-- Быстрый фильтр для часов: Все / Кат. 1 / Кат. 2 -->
+      <div class="w-full max-w-[320px] flex items-center justify-center gap-1.5">
+        <button data-watch-filter="all" class="watch-filter-btn flex-1 py-1 rounded-full text-[11px] font-semibold bg-blue-600 text-white transition">Все</button>
+        <button data-watch-filter="cat1" class="watch-filter-btn flex-1 py-1 rounded-full text-[11px] font-semibold bg-neutral-900 text-neutral-300 border border-neutral-800 transition">Кат. 1</button>
+        <button data-watch-filter="cat2" class="watch-filter-btn flex-1 py-1 rounded-full text-[11px] font-semibold bg-neutral-900 text-neutral-300 border border-neutral-800 transition">Кат. 2</button>
+      </div>
+    </div>
+
+    <!-- Прокручиваемая область текущего вопроса (безопасные отступы по бокам) -->
+    <div id="watch-scroll-area" class="watch-scroll flex-1 overflow-y-auto px-5 sm:px-8 py-3">
+      <div class="w-full max-w-[360px] mx-auto space-y-3 text-center sm:text-left">
+        <h2 id="watch-title" class="text-base font-bold text-white leading-snug"></h2>
+        <div id="watch-body" class="text-[15px] text-neutral-200 leading-relaxed text-left space-y-2.5"></div>
+        <!-- Крупная кнопка «Выучено» -->
+        <div class="pt-2 pb-1">
+          <button id="watch-learned-btn" type="button"
+            class="w-full py-3 rounded-2xl text-sm font-bold border transition flex items-center justify-center gap-2">
+            Отметить «Выучено»
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Нижняя панель навигации: крупные кнопки ← Назад и Вперёд → -->
+    <div class="shrink-0 flex items-center justify-center gap-2 pt-2 pb-3 px-6 border-t border-neutral-800 bg-black">
+      <div class="w-full max-w-[320px] flex items-center gap-2">
+        <button id="watch-prev-btn" type="button"
+          class="flex-1 py-3 rounded-2xl bg-neutral-900 hover:bg-neutral-800 active:scale-95 border border-neutral-700 text-white text-sm font-bold transition">
+          ← Назад
+        </button>
+        <button id="watch-next-btn" type="button"
+          class="flex-1 py-3 rounded-2xl bg-blue-600 hover:bg-blue-500 active:scale-95 text-white text-sm font-bold transition">
+          Вперёд →
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // Полная расширенная база из 31 вопроса по двум категориям
+    const QUESTIONS = [
+      // КАТЕГОРИЯ 1. Цепи постоянного тока (14 вопросов)
+      {
+        id: 1,
+        cat: 'cat1',
+        num: 1,
+        title: 'Что такое электрическая цепь и каковы её основные характеристики? Что такое схема электрической цепи и каковы её основные элементы? Приведите примеры классификаций электрических цепей.',
+        body: `
+          <p><strong>Электрическая цепь</strong> — совокупность устройств, объектов и проводников, образующих замкнутый путь для электрического тока, электромагнитные процессы в которых можно описать с помощью понятий об электродвижущей силе (ЭДС), электрическом токе и напряжении.</p>
+          <p><strong>Схема электрической цепи</strong> — графическое изображение цепи с помощью условных графических обозначений (УГО) элементов и соединяющих их линий (идеальных проводников с нулевым сопротивлением).</p>
+
+          <h3 class="font-semibold text-slate-900 dark:text-slate-100 mt-3 mb-1">Основные физические характеристики (СИ)</h3>
+          <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700 mb-3">
+            <table class="w-full text-sm text-left">
+              <thead class="bg-slate-100 dark:bg-slate-800">
+                <tr>
+                  <th class="px-3 py-2 font-semibold">Величина</th>
+                  <th class="px-3 py-2 font-semibold">Формула</th>
+                  <th class="px-3 py-2 font-semibold">Ед. изм.</th>
+                  <th class="px-3 py-2 font-semibold">Физический смысл</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+                <tr><td class="px-3 py-2 font-medium">Ток (I, i)</td><td class="px-3 py-2 font-mono text-xs">I = dq/dt</td><td class="px-3 py-2">А (Ампер)</td><td class="px-3 py-2">Направленное движение заряда через поперечное сечение за 1 с</td></tr>
+                <tr><td class="px-3 py-2 font-medium">Напряжение (U, u)</td><td class="px-3 py-2 font-mono text-xs">U = A_эл/q = φ_a − φ_b</td><td class="px-3 py-2">В (Вольт)</td><td class="px-3 py-2">Работа электрического поля по переносу единичного заряда между точками</td></tr>
+                <tr><td class="px-3 py-2 font-medium">ЭДС (E, e)</td><td class="px-3 py-2 font-mono text-xs">E = A_стор/q</td><td class="px-3 py-2">В (Вольт)</td><td class="px-3 py-2">Работа сторонних сил внутри источника по переносу единичного заряда</td></tr>
+                <tr><td class="px-3 py-2 font-medium">Потенциал (φ)</td><td class="px-3 py-2 font-mono text-xs">φ = W_п/q</td><td class="px-3 py-2">В (Вольт)</td><td class="px-3 py-2">Потенциальная энергия единичного заряда относительно нулевой точки</td></tr>
+                <tr><td class="px-3 py-2 font-medium">Мощность (P, p)</td><td class="px-3 py-2 font-mono text-xs">P = U·I = dW/dt</td><td class="px-3 py-2">Вт (Ватт)</td><td class="px-3 py-2">Скорость преобразования или передачи электрической энергии</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 class="font-semibold text-slate-900 dark:text-slate-100 mt-3 mb-1">Основные элементы схемы</h3>
+          <ul class="list-disc pl-5 space-y-1">
+            <li><strong>Активные элементы (источники энергии):</strong> идеальный источник ЭДС (<em>E</em>), идеальный источник тока (<em>J</em>).</li>
+            <li><strong>Пассивные элементы (приёмники и накопители):</strong> резистивный элемент (<em>R</em> — необратимо преобразует энергию в тепло), индуктивный элемент (<em>L</em> — накапливает энергию магнитного поля), ёмкостный элемент (<em>C</em> — накапливает энергию электрического поля).</li>
           </ul>
-        </div>
-        <div class="panel">
-          <h3>План на 30 минут ответа</h3>
-          <div class="table-wrap"><table>
-            <tr><th>Минуты</th><th>Действие</th></tr>
-            <tr><td>0–3 мин</td><td>Прочитать билет, набросать план тезисов</td></tr>
-            <tr><td>3–12 мин</td><td>Вопрос I: определения, таблицы, схема</td></tr>
-            <tr><td>12–21 мин</td><td>Вопрос II: закон Дарси/Дюпюи, процессы</td></tr>
-            <tr><td>21–27 мин</td><td>Задача: дано → формула → расчёт → вывод</td></tr>
-            <tr><td>27–30 мин</td><td>Проверка размерностей и ключевых фраз</td></tr>
-          </table></div>
-        </div>
-      </div>
-    `;
-  } else if (state.tab === "plan") {
-    area.innerHTML = `
-      <div class="info-grid">
-        <div class="panel">
-          <h3>До экзамена (Пн, 21 декабря, 9:00 МСК)</h3>
-          <div class="countdown" id="examCountdown">Вычисляем...</div>
-          <p style="color:var(--muted);font-size:0.86rem;">Таймер автоматически ориентируется на ближайший понедельник 21 декабря 9:00 МСК.</p>
-        </div>
-        <div class="panel">
-          <h3>Рекомендуемое расписание</h3>
-          <ul>
-            <li><b>Утро:</b> Раздел I (грунты, свойства, классификация ГОСТ 25100).</li>
-            <li><b>День:</b> Раздел II (подземные воды, Дарси, Дюпюи, карст, оползни).</li>
-            <li><b>Вечер:</b> 12 задач руками + 3 случайных билета по таймеру.</li>
-            <li><b>Перед сном / в дороге:</b> Режим часов для повторения формул A–J.</li>
+
+          <h3 class="font-semibold text-slate-900 dark:text-slate-100 mt-3 mb-1">Классификация электрических цепей</h3>
+          <ul class="list-disc pl-5 space-y-1">
+            <li><strong>По роду тока:</strong> постоянного тока (DC) и переменного тока (AC, чаще всего синусоидального).</li>
+            <li><strong>По виду ВАХ элементов:</strong> <em>линейные</em> (R, L, C не зависят от U и I) и <em>нелинейные</em> (диоды, транзисторы, лампы накаливания).</li>
+            <li><strong>По конфигурации:</strong> <em>неразветвлённые</em> (один контур, нет узлов) и <em>разветвлённые</em> (есть узлы).</li>
+            <li><strong>По распределению параметров:</strong> с <em>сосредоточенными</em> параметрами (размеры цепи ≪ длины электромагнитной волны) и с <em>распределёнными</em> (длинные линии электропередачи, коаксиальные кабели).</li>
           </ul>
-        </div>
-      </div>
-    `;
-    updateExamCountdown();
-  }
-}
 
-function startTicketTimer() {
-  clearInterval(ticketTimer);
-  ticketTimer = setInterval(() => {
-    if (ticketSeconds > 0) {
-      ticketSeconds--;
-      const el = document.getElementById("ticketTimerDisplay");
-      if (el) el.textContent = formatMMSS(ticketSeconds);
-    } else {
-      clearInterval(ticketTimer);
+          <div class="exam-tip mt-3 p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/70 text-amber-900 dark:text-amber-200 text-xs sm:text-sm">
+            <strong>Запомни / частая ошибка:</strong> Направление ЭДС внутри источника указывают от «−» к «+» (куда движется положительный заряд под действием сторонних сил), а напряжение — от большего потенциала к меньшему (от «+» к «−»).
+          </div>
+        `
+      },
+      {
+        id: 2,
+        cat: 'cat1',
+        num: 2,
+        title: 'Что такое узел, ветвь и контур электрической цепи? Бывают ли схемы без узлов и каково минимальное количество узлов в разветвленной цепи? Изобразите схему, указав в ней узлы, ветви и контуры.',
+        body: `
+          <ul class="list-disc pl-5 space-y-1.5 mb-3">
+            <li><strong>Узел</strong> — точка электрической цепи, в которой сходятся <strong>три и более ветвей</strong>. (Точку соединения двух ветвей называют <em>потенциальным узлом</em>, но при составлении уравнений Кирхгофа её не учитывают).</li>
+            <li><strong>Ветвь</strong> — участок цепи, состоящий из одного или нескольких последовательно соединённых элементов, по которому протекает <strong>один и тот же ток</strong>. Ветвь начинается и заканчивается в узлах.</li>
+            <li><strong>Контур</strong> — любой замкнутый путь, проходящий по нескольким ветвям и узлам, причём каждый узел и каждая ветвь встречаются в нём <strong>не более одного раза</strong>.</li>
+          </ul>
+          <p class="mb-3"><strong>Ответы на дополнительные вопросы:</strong></p>
+          <ul class="list-disc pl-5 space-y-1 mb-3">
+            <li><strong>Бывают ли схемы без узлов?</strong> Да — это <em>неразветвлённые (одноконтурные)</em> цепи, где все элементы соединены последовательно и ток во всех точках одинаков.</li>
+            <li><strong>Минимальное число узлов в разветвлённой цепи:</strong> <strong>2 узла</strong> (между ними включено не менее 3 параллельных ветвей).</li>
+          </ul>
+
+          <div class="my-3 flex justify-center">
+            <svg viewBox="0 0 420 200" class="w-full max-w-md rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-2" xmlns="http://www.w3.org/2000/svg">
+              <!-- Контур (внешняя рамка) -->
+              <polyline points="60,40 360,40 360,160 60,160 60,40" fill="none" stroke="currentColor" stroke-width="2.5" class="text-slate-700 dark:text-slate-200"/>
+              <!-- Средняя ветвь -->
+              <line x1="210" y1="40" x2="210" y2="160" stroke="currentColor" stroke-width="2.5" class="text-slate-700 dark:text-slate-200"/>
+              <!-- Резистор R1 -->
+              <rect x="48" y="65" width="24" height="36" fill="white" stroke="currentColor" stroke-width="2" class="dark:fill-slate-900 text-slate-800 dark:text-slate-100"/>
+              <text x="20" y="88" font-size="13" font-weight="bold" fill="currentColor" class="text-slate-800 dark:text-slate-100">R₁</text>
+              <!-- Источник E1 -->
+              <circle cx="60" cy="128" r="14" fill="white" stroke="currentColor" stroke-width="2" class="dark:fill-slate-900 text-slate-800 dark:text-slate-100"/>
+              <line x1="60" y1="137" x2="60" y2="119" stroke="currentColor" stroke-width="1.8" class="text-blue-600 dark:text-blue-400"/>
+              <polygon points="60,116 56,123 64,123" fill="currentColor" class="text-blue-600 dark:text-blue-400"/>
+              <text x="22" y="133" font-size="13" font-weight="bold" fill="currentColor" class="text-blue-600 dark:text-blue-400">E₁</text>
+              <!-- Резистор R2 -->
+              <rect x="198" y="82" width="24" height="36" fill="white" stroke="currentColor" stroke-width="2" class="dark:fill-slate-900 text-slate-800 dark:text-slate-100"/>
+              <text x="228" y="105" font-size="13" font-weight="bold" fill="currentColor" class="text-slate-800 dark:text-slate-100">R₂</text>
+              <!-- Резистор R3 -->
+              <rect x="348" y="65" width="24" height="36" fill="white" stroke="currentColor" stroke-width="2" class="dark:fill-slate-900 text-slate-800 dark:text-slate-100"/>
+              <text x="380" y="88" font-size="13" font-weight="bold" fill="currentColor" class="text-slate-800 dark:text-slate-100">R₃</text>
+              <!-- Источник E3 -->
+              <circle cx="360" cy="128" r="14" fill="white" stroke="currentColor" stroke-width="2" class="dark:fill-slate-900 text-slate-800 dark:text-slate-100"/>
+              <line x1="360" y1="137" x2="360" y2="119" stroke="currentColor" stroke-width="1.8" class="text-blue-600 dark:text-blue-400"/>
+              <polygon points="360,116 356,123 364,123" fill="currentColor" class="text-blue-600 dark:text-blue-400"/>
+              <text x="380" y="133" font-size="13" font-weight="bold" fill="currentColor" class="text-blue-600 dark:text-blue-400">E₃</text>
+              <!-- Узлы A и B -->
+              <circle cx="210" cy="40" r="6" fill="#ef4444"/>
+              <text x="192" y="25" font-size="13" font-weight="bold" fill="#ef4444">Узел A</text>
+              <circle cx="210" cy="160" r="6" fill="#ef4444"/>
+              <text x="192" y="182" font-size="13" font-weight="bold" fill="#ef4444">Узел B</text>
+              <!-- Подписи ветвей -->
+              <text x="95" y="30" font-size="12" fill="currentColor" class="text-blue-600 dark:text-blue-400">Ветвь 1 (I₁)</text>
+              <text x="270" y="30" font-size="12" fill="currentColor" class="text-blue-600 dark:text-blue-400">Ветвь 3 (I₃)</text>
+              <text x="226" y="128" font-size="11" fill="currentColor" class="text-blue-600 dark:text-blue-400">Ветвь 2 (I₂)</text>
+              <!-- Контуры I и II -->
+              <path d="M 110 100 A 25 25 0 1 1 135 125" fill="none" stroke="#10b981" stroke-width="2"/>
+              <polygon points="135,127 130,120 139,120" fill="#10b981"/>
+              <text x="108" y="106" font-size="12" font-weight="bold" fill="#10b981">I</text>
+              <path d="M 275 100 A 25 25 0 1 1 300 125" fill="none" stroke="#10b981" stroke-width="2"/>
+              <polygon points="300,127 295,120 304,120" fill="#10b981"/>
+              <text x="273" y="106" font-size="12" font-weight="bold" fill="#10b981">II</text>
+            </svg>
+          </div>
+
+          <div class="exam-tip mt-3 p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/70 text-amber-900 dark:text-amber-200 text-xs sm:text-sm">
+            <strong>Запомни:</strong> В данной схеме 2 узла (A и B), 3 ветви (с токами I₁, I₂, I₃) и 3 всего контура (левый I, правый II и внешний), из которых <strong>независимых — 2</strong> (по формуле n_к = n_в − n_у + 1 = 3 − 2 + 1 = 2).
+          </div>
+        `
+      },
+      {
+        id: 3,
+        cat: 'cat1',
+        num: 3,
+        title: 'Виды соединений пассивных элементов в электрической цепи и их свойства.',
+        body: `
+          <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700 mb-3">
+            <table class="w-full text-sm text-left">
+              <thead class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+                <tr>
+                  <th class="px-3 py-2 font-semibold">Вид соединения</th>
+                  <th class="px-3 py-2 font-semibold">Токи</th>
+                  <th class="px-3 py-2 font-semibold">Напряжения</th>
+                  <th class="px-3 py-2 font-semibold">Эквивалентные параметры</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+                <tr>
+                  <td class="px-3 py-2 font-medium">Последовательное</td>
+                  <td class="px-3 py-2 font-mono text-xs">I = I₁ = I₂ = ... = Iₙ</td>
+                  <td class="px-3 py-2 font-mono text-xs">U = U₁ + U₂ + ... + Uₙ</td>
+                  <td class="px-3 py-2 font-mono text-xs">R_экв = ΣRₖ; L_экв = ΣLₖ; 1/C_экв = Σ(1/Cₖ)</td>
+                </tr>
+                <tr>
+                  <td class="px-3 py-2 font-medium">Параллельное</td>
+                  <td class="px-3 py-2 font-mono text-xs">I = I₁ + I₂ + ... + Iₙ</td>
+                  <td class="px-3 py-2 font-mono text-xs">U = U₁ = U₂ = ... = Uₙ</td>
+                  <td class="px-3 py-2 font-mono text-xs">1/R_экв = Σ(1/Rₖ), G_экв = ΣGₖ; C_экв = ΣCₖ; 1/L_экв = Σ(1/Lₖ)</td>
+                </tr>
+                <tr>
+                  <td class="px-3 py-2 font-medium">Смешанное</td>
+                  <td class="px-3 py-2" colspan="3">Поэтапное сворачивание последовательных и параллельных участков от конца схемы к источнику</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="text-sm mb-2"><strong>Полезные частные формулы:</strong> для двух параллельных резисторов <span class="font-mono">R_экв = (R₁·R₂)/(R₁ + R₂)</span>; для <em>n</em> одинаковых параллельных резисторов <span class="font-mono">R_экв = R/n</span>. Делитель напряжения: <span class="font-mono">U₁ = U·R₁/(R₁+R₂)</span>. Делитель тока: <span class="font-mono">I₁ = I·R₂/(R₁+R₂)</span>.</p>
+          <div class="formula-block text-xs sm:text-sm p-3 rounded-xl bg-blue-50 dark:bg-blue-950/50 border border-blue-200 dark:border-blue-800/70 text-blue-900 dark:text-blue-200 space-y-1 mb-3">
+            <div class="font-semibold font-sans text-xs uppercase tracking-wider text-blue-700 dark:text-blue-400">Преобразование «звезда ↔ треугольник» (Δ ↔ Y)</div>
+            <div>Δ → Y: R₁ = (R₁₂·R₃₁) / (R₁₂ + R₂₃ + R₃₁) (аналогично R₂, R₃)</div>
+            <div>Y → Δ: R₁₂ = R₁ + R₂ + (R₁·R₂) / R₃ (аналогично R₂₃, R₃₁)</div>
+          </div>
+          <div class="example-box p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70 text-emerald-900 dark:text-emerald-200 text-xs sm:text-sm">
+            <strong>Пример Δ → Y:</strong> пусть стороны треугольника одинаковы: R₁₂ = R₂₃ = R₃₁ = 30 Ом. Тогда каждый луч звезды равен: <span class="font-mono">R₁ = (30·30)/(30+30+30) = 900/90 = 10 Ом</span> (в 3 раза меньше).
+          </div>
+        `
+      },
+      {
+        id: 4,
+        cat: 'cat1',
+        num: 4,
+        title: 'Основные законы электрических цепей. Дайте определения и приведите примеры применения законов в цепях постоянного тока.',
+        body: `
+          <div class="formula-block text-xs sm:text-sm p-3 rounded-xl bg-blue-50 dark:bg-blue-950/50 border border-blue-200 dark:border-blue-800/70 text-blue-900 dark:text-blue-200 mb-3 space-y-1">
+            <div><strong>Закон Ома для участка цепи:</strong> I = U / R  (U = I·R; R = U/I)</div>
+            <div><strong>Закон Ома для полной цепи:</strong> I = E / (R + R_вн)</div>
+          </div>
+          <ul class="list-disc pl-5 space-y-2 mb-3">
+            <li><strong>Закон Ома для участка цепи:</strong> сила тока прямо пропорциональна напряжению на участке и обратно пропорциональна его сопротивлению.</li>
+            <li><strong>Закон Ома для полной (замкнутой) цепи:</strong> ток равен ЭДС источника, делённой на сумму внешнего сопротивления нагрузки <em>R</em> и внутреннего сопротивления источника <em>R_вн</em>.</li>
+            <li><strong>Первый закон Кирхгофа (закон сохранения электрического заряда):</strong> алгебраическая сумма токов в любом узле равна нулю: <span class="font-mono">ΣI = 0</span>. Правило знаков: втекающие в узел токи берут со знаком «+», вытекающие — со знаком «−».</li>
+            <li><strong>Второй закон Кирхгофа (закон сохранения энергии):</strong> в любом замкнутом контуре алгебраическая сумма ЭДС равна алгебраической сумме падений напряжений на элементах контура: <span class="font-mono">ΣE = Σ(I·R)</span>. Правило знаков: выбирают направление обхода контура; если стрелка E или I совпадает с обходом — берут «+», если противоположна — «−».</li>
+          </ul>
+          <div class="example-box p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70 text-emerald-900 dark:text-emerald-200 text-xs sm:text-sm space-y-1">
+            <div><strong>Пример (1-й закон Кирхгофа):</strong> к узлу подходят токи I₁ = 2 А и I₃ = 3 А, а уходит ток I₂. Уравнение: <span class="font-mono">I₁ + I₃ − I₂ = 0 ⇒ I₂ = 2 + 3 = 5 А</span>.</div>
+            <div><strong>Пример (2-й закон Кирхгофа):</strong> контур содержит E = 12 В, R₁ = 2 Ом, R₂ = 4 Ом. По обходу: <span class="font-mono">12 = I·2 + I·4 ⇒ 6I = 12 ⇒ I = 2 А</span>. Падения: U₁ = 4 В, U₂ = 8 В (сумма 12 В).</div>
+          </div>
+        `
+      },
+      {
+        id: 5,
+        cat: 'cat1',
+        num: 5,
+        title: 'Виды вольт-амперных характеристик резистивных элементов, а также идеальных и неидеальных источников электрической энергии.',
+        body: `
+          <p class="mb-2"><strong>Вольт-амперная характеристика (ВАХ)</strong> — графическая или аналитическая зависимость напряжения на элементе от тока через него (или тока от напряжения).</p>
+          <ul class="list-disc pl-5 space-y-1.5 mb-3">
+            <li><strong>Линейный резистор:</strong> прямая, проходящая через начало координат, <span class="font-mono">U = I·R</span> (наклон постоянен и равен R).</li>
+            <li><strong>Нелинейный резистор:</strong> кривая линия (лампа накаливания, варистор, термистор). Статическое сопротивление <span class="font-mono">R = U/I</span> меняется в зависимости от рабочей точки.</li>
+            <li><strong>Идеальный источник ЭДС (напряжения):</strong> <span class="font-mono">R_вн = 0, U = E = const</span> — напряжение не зависит от тока нагрузки (горизонтальная прямая).</li>
+            <li><strong>Неидеальный (реальный) источник ЭДС:</strong> <span class="font-mono">R_вн &gt; 0, U = E − I·R_вн</span> — падающая прямая. При <em>холостом ходе (ХХ)</em>: I = 0, U_хх = E. При <em>коротком замыкании (КЗ)</em>: U = 0, I_кз = E/R_вн.</li>
+            <li><strong>Идеальный источник тока:</strong> <span class="font-mono">G_вн = 0 (R_вн = ∞), I = J = const</span> (вертикальная прямая).</li>
+            <li><strong>Неидеальный (реальный) источник тока:</strong> <span class="font-mono">G_вн &gt; 0, I = J − U·G_вн</span>.</li>
+          </ul>
+          <div class="my-3 grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <svg viewBox="0 0 220 130" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-1">
+              <line x1="25" y1="105" x2="205" y2="105" stroke="currentColor" stroke-width="1.5" class="text-slate-400"/>
+              <line x1="25" y1="105" x2="25" y2="15" stroke="currentColor" stroke-width="1.5" class="text-slate-400"/>
+              <text x="195" y="122" font-size="11" fill="currentColor" class="text-slate-500">I</text>
+              <text x="10" y="22" font-size="11" fill="currentColor" class="text-slate-500">U</text>
+              <line x1="25" y1="105" x2="185" y2="25" stroke="#2563eb" stroke-width="2.2"/>
+              <path d="M 25 105 Q 115 100 185 20" fill="none" stroke="#ef4444" stroke-width="2.2" stroke-dasharray="5,3"/>
+              <text x="40" y="30" font-size="10" fill="#2563eb">Линейный R</text>
+              <text x="40" y="44" font-size="10" fill="#ef4444">Нелинейный R</text>
+            </svg>
+            <svg viewBox="0 0 220 130" class="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-1">
+              <line x1="25" y1="105" x2="205" y2="105" stroke="currentColor" stroke-width="1.5" class="text-slate-400"/>
+              <line x1="25" y1="105" x2="25" y2="15" stroke="currentColor" stroke-width="1.5" class="text-slate-400"/>
+              <text x="195" y="122" font-size="11" fill="currentColor" class="text-slate-500">I</text>
+              <text x="10" y="22" font-size="11" fill="currentColor" class="text-slate-500">U</text>
+              <line x1="25" y1="35" x2="185" y2="35" stroke="#10b981" stroke-width="2.2"/>
+              <line x1="25" y1="35" x2="180" y2="105" stroke="#a855f7" stroke-width="2.2" stroke-dasharray="5,3"/>
+              <text x="5" y="38" font-size="10" fill="#10b981">E</text>
+              <text x="168" y="120" font-size="10" fill="#a855f7">I_кз</text>
+              <text x="70" y="28" font-size="10" fill="#10b981">Идеальный ист. ЭДС</text>
+              <text x="65" y="65" font-size="10" fill="#a855f7">Реальный (R_вн &gt; 0)</text>
+            </svg>
+          </div>
+          <div class="exam-tip mt-2 p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/70 text-amber-900 dark:text-amber-200 text-xs sm:text-sm">
+            <strong>Запомни:</strong> Для реальных источников режим КЗ опасен (максимальный ток вызывает перегрев).
+          </div>
+        `
+      },
+      {
+        id: 6,
+        cat: 'cat1',
+        num: 6,
+        title: 'Какими приборами измеряются ток, напряжение, мощность? Как они включаются в цепь? Укажите схемы замещения идеальных и реальных приборов, измеряющих ток и напряжение.',
+        body: `
+          <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700 mb-3">
+            <table class="w-full text-sm text-left">
+              <thead class="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+                <tr>
+                  <th class="px-3 py-2 font-semibold">Величина</th>
+                  <th class="px-3 py-2 font-semibold">Прибор и включение</th>
+                  <th class="px-3 py-2 font-semibold">Идеальный</th>
+                  <th class="px-3 py-2 font-semibold">Реальный (схема замещения)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+                <tr>
+                  <td class="px-3 py-2 font-medium">Ток (I)</td>
+                  <td class="px-3 py-2">Амперметр (A), <strong>последовательно</strong> в разрыв ветви</td>
+                  <td class="px-3 py-2 font-mono text-xs">R_A = 0 (перемычка)</td>
+                  <td class="px-3 py-2 font-mono text-xs">идеальный A + малый R_A последовательно</td>
+                </tr>
+                <tr>
+                  <td class="px-3 py-2 font-medium">Напряжение (U)</td>
+                  <td class="px-3 py-2">Вольтметр (V), <strong>параллельно</strong> участку</td>
+                  <td class="px-3 py-2 font-mono text-xs">R_V = ∞ (разрыв)</td>
+                  <td class="px-3 py-2 font-mono text-xs">идеальный V ∥ большой R_V</td>
+                </tr>
+                <tr>
+                  <td class="px-3 py-2 font-medium">Мощность (P)</td>
+                  <td class="px-3 py-2">Ваттметр (W): токовая обмотка — последовательно, напряжения — параллельно</td>
+                  <td class="px-3 py-2 font-mono text-xs">R_I = 0, R_U = ∞</td>
+                  <td class="px-3 py-2">малое R_I и большое R_U</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="text-sm mb-2"><strong>Расширение пределов измерения (в n раз):</strong></p>
+          <ul class="list-disc pl-5 space-y-1 text-sm">
+            <li>Для <strong>амперметра</strong> параллельно подключают <em>шунт</em>: <span class="font-mono">R_ш = R_A / (n − 1)</span>, где <span class="font-mono">n = I / I_A</span>.</li>
+            <li>Для <strong>вольтметра</strong> последовательно подключают <em>добавочный резистор</em>: <span class="font-mono">R_д = R_V · (n − 1)</span>, где <span class="font-mono">n = U / U_V</span>.</li>
+          </ul>
+          <div class="exam-tip mt-3 p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/70 text-amber-900 dark:text-amber-200 text-xs sm:text-sm">
+            <strong>Частая ошибка:</strong> Нельзя подключать амперметр параллельно источнику — из-за очень малого R_A произойдёт короткое замыкание и прибор сгорит.
+          </div>
+        `
+      },
+      {
+        id: 7,
+        cat: 'cat1',
+        num: 7,
+        title: 'Как ведут себя катушка индуктивности и конденсатор в цепях постоянного тока? Запишите компонентные уравнения для катушки индуктивности и конденсатора.',
+        body: `
+          <p class="mb-2">В <strong>установившемся режиме постоянного тока</strong> токи и напряжения не меняются во времени (<span class="font-mono">di/dt = 0</span>, <span class="font-mono">du/dt = 0</span>):</p>
+          <ul class="list-disc pl-5 space-y-1.5 mb-3">
+            <li><strong>Катушка индуктивности (L):</strong> <span class="font-mono">u_L = L·(di/dt) = 0</span> — идеальная катушка ведёт себя как <strong>идеальный проводник (короткое замыкание)</strong>. Реальная катушка обладает активным сопротивлением провода R_L.</li>
+            <li><strong>Конденсатор (C):</strong> <span class="font-mono">i_C = C·(du/dt) = 0</span> — конденсатор ведёт себя как <strong>разрыв цепи (бесконечное сопротивление)</strong>, при этом он заряжен до напряжения на зажимах участка.</li>
+          </ul>
+          <div class="formula-block text-xs sm:text-sm p-3 rounded-xl bg-blue-50 dark:bg-blue-950/50 border border-blue-200 dark:border-blue-800/70 text-blue-900 dark:text-blue-200 space-y-1 mb-3">
+            <div><strong>Прямые уравнения:</strong> u_L = L·(di_L/dt)  |  i_C = C·(du_C/dt)</div>
+            <div><strong>Обратные уравнения:</strong> i_L(t) = (1/L)∫u_L dt  |  u_C(t) = (1/C)∫i_C dt</div>
+            <div><strong>Энергия поля:</strong> W_L = L·I² / 2  (Дж)  |  W_C = C·U² / 2  (Дж)</div>
+          </div>
+          <p class="text-sm"><strong>Законы коммутации (переходный процесс):</strong> ток в катушке <span class="font-mono">i_L</span> и напряжение на конденсаторе <span class="font-mono">u_C</span> не могут изменяться скачком, так как это потребовало бы бесконечно большой мощности.</p>
+        `
+      },
+      {
+        id: 8,
+        cat: 'cat1',
+        num: 8,
+        title: 'Как определять численное значение потенциала в электрической цепи? Приведите примеры для последовательного участка цепи с источником ЭДС и R-элементом.',
+        body: `
+          <p class="mb-2">Абсолютное значение потенциала в точке не определено — его всегда вычисляют относительно произвольно выбранной <strong>базисной (нулевой) точки</strong>, где <span class="font-mono">φ₀ = 0</span> (обычно её заземляют).</p>
+          <ul class="list-disc pl-5 space-y-1.5 mb-3">
+            <li>При прохождении <strong>резистора R</strong> <em>по направлению тока</em> потенциал <strong>падает</strong>: <span class="font-mono">Δφ = −I·R</span> (против тока — растёт на <span class="font-mono">+I·R</span>).</li>
+            <li>При прохождении <strong>источника ЭДС E</strong> <em>по стрелке (от − к +)</em> потенциал <strong>растёт</strong>: <span class="font-mono">Δφ = +E</span> (против стрелки — падает на <span class="font-mono">−E</span>).</li>
+          </ul>
+          <div class="example-box p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70 text-emerald-900 dark:text-emerald-200 text-xs sm:text-sm space-y-1">
+            <div><strong>Пример расчёта:</strong> последовательный участок <em>a — R — c — E — b</em>. Дано: φ_a = 10 В, R = 2 Ом, I = 3 А (направлен от <em>a</em> к <em>b</em>), E = 6 В (направлена от <em>c</em> к <em>b</em>).</div>
+            <div>1) φ_c = φ_a − I·R = 10 − 3·2 = <strong>4 В</strong></div>
+            <div>2) φ_b = φ_c + E = 4 + 6 = <strong>10 В</strong></div>
+            <div>Итоговая формула: <span class="font-mono">φ_b = φ_a − I·R + E</span>.</div>
+          </div>
+          <p class="text-sm mt-2"><strong>Потенциальная диаграмма</strong> — график зависимости потенциала <em>φ</em> от суммарного сопротивления вдоль ветви. По ней наглядно видно падение напряжения на каждом резисторе и скачки потенциала на источниках ЭДС.</p>
+        `
+      },
+      {
+        id: 9,
+        cat: 'cat1',
+        num: 9,
+        title: 'Укажите формулировку и уравнение баланса мощности, включая формулы для определения мощности элементов цепи.',
+        body: `
+          <p class="mb-2"><strong>Формулировка:</strong> на основании закона сохранения энергии суммарная мощность всех источников энергии (генерируемая) равна суммарной мощности всех приёмников (потребляемой).</p>
+          <div class="formula-block text-xs sm:text-sm p-3 rounded-xl bg-blue-50 dark:bg-blue-950/50 border border-blue-200 dark:border-blue-800/70 text-blue-900 dark:text-blue-200 space-y-1 mb-3">
+            <div>ΣP_ист = ΣP_потр  ⇔  Σ(E_k·I_k) + Σ(U_j·J_j) = Σ(I_m²·R_m)</div>
+            <div>Мощность резистора: P_R = U·I = I²·R = U²/R ≥ 0 (Вт)</div>
+            <div>Мощность ист. ЭДС: P_E = ±E·I  |  ист. тока: P_J = ±U_J·J</div>
+          </div>
+          <p class="text-sm mb-2"><strong>Правило знаков в левой части:</strong> «+», если направления ЭДС и тока совпадают (источник отдаёт энергию); «−», если противоположны (источник поглощает энергию).</p>
+          <div class="example-box p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70 text-emerald-900 dark:text-emerald-200 text-xs sm:text-sm">
+            <strong>Пример:</strong> E = 12 В, R₁ = 2 Ом, R₂ = 4 Ом, ток I = 2 А.<br/>
+            ΣP_ист = E·I = 12·2 = <strong>24 Вт</strong>.<br/>
+            ΣP_потр = I²·R₁ + I²·R₂ = 4·2 + 4·4 = 8 + 16 = <strong>24 Вт</strong>. Баланс сошёлся!
+          </div>
+        `
+      },
+      {
+        id: 10,
+        cat: 'cat1',
+        num: 10,
+        title: 'Метод законов Кирхгофа. Изложите суть и приведите пример применения данного метода для расчета токов в сложной цепи постоянного тока.',
+        body: `
+          <p class="mb-2">Универсальный метод расчёта токов в любых (линейных и нелинейных) цепях. Пусть в схеме <em>n_в</em> ветвей, <em>n_у</em> узлов и <em>n_и</em> ветвей с источниками тока (их токи уже известны).</p>
+          <div class="formula-block text-xs sm:text-sm p-3 rounded-xl bg-blue-50 dark:bg-blue-950/50 border border-blue-200 dark:border-blue-800/70 text-blue-900 dark:text-blue-200 space-y-1 mb-3">
+            <div>Всего неизвестных токов: N = n_в − n_и</div>
+            <div>Уравнений по 1-му закону (узлы): n_1 = n_у − 1</div>
+            <div>Уравнений по 2-му закону (контуры): n_2 = n_в − n_и − (n_у − 1)</div>
+          </div>
+          <ol class="list-decimal pl-5 space-y-1 text-sm mb-3">
+            <li>Произвольно задать положительные направления токов в ветвях и обхода независимых контуров.</li>
+            <li>Составить систему из <em>n_1</em> уравнений по 1-му закону и <em>n_2</em> уравнений по 2-му закону Кирхгофа.</li>
+            <li>Решить систему. Знак «−» у ответа означает, что реальный ток течёт противоположно выбранному направлению.</li>
+            <li>Проверить решение с помощью баланса мощности.</li>
+          </ol>
+          <div class="example-box p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70 text-emerald-900 dark:text-emerald-200 text-xs sm:text-sm space-y-1">
+            <div><strong>Пример (схема с 2 узлами, 3 ветвями):</strong> E₁ = 12 В, R₁ = 2 Ом; R₂ = 4 Ом; E₃ = 6 В, R₃ = 2 Ом.</div>
+            <div>Узел A: I₁ − I₂ + I₃ = 0. Контур I: 2I₁ + 4I₂ = 12. Контур II: 2I₃ + 4I₂ = 6.</div>
+            <div>Решение: I₁ = <strong>3 А</strong>, I₂ = <strong>1,5 А</strong>, I₃ = <strong>−1,5 А</strong> (реально ток I₃ течёт против E₃).</div>
+          </div>
+        `
+      },
+      {
+        id: 11,
+        cat: 'cat1',
+        num: 11,
+        title: 'Метод наложения. Изложите суть и приведите пример применения данного метода для расчета токов в сложной цепи постоянного тока.',
+        body: `
+          <p class="mb-2"><strong>Принцип суперпозиции</strong> применим <strong>только к линейным цепям</strong>. Ток в любой ветви сложной цепи равен алгебраической сумме частичных токов, вызываемых каждым источником по отдельности (при выключении остальных).</p>
+          <ul class="list-disc pl-5 space-y-1 text-sm mb-3">
+            <li>Идеальный <strong>источник ЭДС (E)</strong> выключается заменой на <strong>короткое замыкание (перемычку)</strong>, сохраняя R_вн если оно есть.</li>
+            <li>Идеальный <strong>источник тока (J)</strong> выключается заменой на <strong>разрыв цепи (холостой ход)</strong>.</li>
+          </ul>
+          <div class="example-box p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70 text-emerald-900 dark:text-emerald-200 text-xs sm:text-sm space-y-1">
+            <div><strong>Пример (E₁ = 12 В, E₃ = 6 В, R₁ = 2, R₂ = 4, R₃ = 2 Ом):</strong></div>
+            <div>1) Оставляем только E₁ (E₃ — перемычка): R₂ ∥ R₃ = 4·2/6 = 4/3 Ом; R_экв = 2 + 4/3 = 10/3 Ом. I₁' = 12/(10/3) = <strong>3,6 А</strong>; I₂' = 1,2 А; I₃' = −2,4 А.</div>
+            <div>2) Оставляем только E₃ (E₁ — перемычка): I₃'' = 6/(10/3) = <strong>1,8 А</strong>; I₂'' = 0,6 А; I₁'' = −1,2 А.</div>
+            <div>3) Суммируем: I₁ = 3,6 − 1,2 = <strong>2,4 А</strong>; I₂ = 1,2 + 0,6 = <strong>1,8 А</strong> (проверяется подстановкой в узле A).</div>
+          </div>
+          <div class="exam-tip mt-3 p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/70 text-amber-900 dark:text-amber-200 text-xs sm:text-sm">
+            <strong>Частая ошибка:</strong> Метод наложения <strong>НЕЛЬЗЯ применять напрямую к мощности</strong> (P = I²R — квадратичная, нелинейная зависимость). Сначала находят суммарные токи, затем считают мощность!
+          </div>
+        `
+      },
+      {
+        id: 12,
+        cat: 'cat1',
+        num: 12,
+        title: 'Метод контурных токов. Изложите суть и приведите пример применения данного метода для расчета токов в сложной цепи постоянного тока.',
+        body: `
+          <p class="mb-2">В каждом независимом контуре вводят расчётные <strong>контурные токи</strong> (I₁₁, I₂₂, …), замыкающиеся только внутри своего контура. 1-й закон Кирхгофа выполняется автоматически, поэтому уравнения составляются <strong>только по 2-му закону Кирхгофа</strong> (меньше уравнений).</p>
+          <div class="formula-block text-xs sm:text-sm p-3 rounded-xl bg-blue-50 dark:bg-blue-950/50 border border-blue-200 dark:border-blue-800/70 text-blue-900 dark:text-blue-200 mb-3">
+            R₁₁·I₁₁ + R₁₂·I₂₂ = E₁₁<br />
+            R₂₁·I₁₁ + R₂₂·I₂₂ = E₂₂
+          </div>
+          <ul class="list-disc pl-5 space-y-1 text-sm mb-3">
+            <li><strong>R₁₁, R₂₂</strong> — собственные сопротивления контуров (сумма всех R в контуре, всегда «+»).</li>
+            <li><strong>R₁₂ = R₂₁</strong> — общее (взаимное) сопротивление ветви между контурами: «+» если контурные токи в ней сонаправлены, «−» если встречны.</li>
+            <li><strong>E₁₁, E₂₂</strong> — алгебраическая сумма ЭДС в контуре с учётом направления обхода.</li>
+          </ul>
+          <div class="example-box p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70 text-emerald-900 dark:text-emerald-200 text-xs sm:text-sm space-y-1">
+            <div><strong>Пример (R₁ = 2, R₂ = 4, R₃ = 2 Ом; E₁ = 12 В, E₃ = 6 В; I₁₁ по часовой, I₂₂ против часовой):</strong></div>
+            <div>6·I₁₁ + 4·I₂₂ = 12  |  4·I₁₁ + 6·I₂₂ = 6</div>
+            <div>Решая систему: <strong>I₁₁ = 2,4 А</strong>; <strong>I₂₂ = −0,6 А</strong>. Токи ветвей: I₁ = 2,4 А; I₃ = −0,6 А; I₂ = I₁₁ + I₂₂ = 1,8 А.</div>
+          </div>
+        `
+      },
+      {
+        id: 13,
+        cat: 'cat1',
+        num: 13,
+        title: 'Метод узловых потенциалов. Изложите суть и приведите пример применения данного метода для расчета токов в сложной цепи постоянного тока.',
+        body: `
+          <p class="mb-2">За неизвестные принимаются <strong>потенциалы узлов</strong>. Один узел (базисный) заземляют: <span class="font-mono">φ₀ = 0</span>. Число уравнений равно <span class="font-mono">n_у − 1</span>. Метод идеален для схем с малым числом узлов и большим числом ветвей.</p>
+          <div class="formula-block text-xs sm:text-sm p-3 rounded-xl bg-blue-50 dark:bg-blue-950/50 border border-blue-200 dark:border-blue-800/70 text-blue-900 dark:text-blue-200 space-y-1 mb-3">
+            <div>Общая система: G₁₁·φ₁ − G₁₂·φ₂ = Σ(E·G) + ΣJ</div>
+            <div>Формула двух узлов: φ_A = [Σ(E_k/R_k) + ΣJ_k] / Σ(1/R_k)</div>
+          </div>
+          <div class="example-box p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70 text-emerald-900 dark:text-emerald-200 text-xs sm:text-sm space-y-1">
+            <div><strong>Пример (E₁ = 12 В, R₁ = 2 Ом; R₂ = 4 Ом; E₃ = 6 В, R₃ = 2 Ом; φ_B = 0):</strong></div>
+            <div>φ_A = (12/2 + 6/2) / (1/2 + 1/4 + 1/2) = (6 + 3) / 1,25 = <strong>7,2 В</strong>.</div>
+            <div>Токи ветвей: I₁ = (12 − 7,2)/2 = <strong>2,4 А</strong>; I₂ = 7,2/4 = <strong>1,8 А</strong>; I₃ = (6 − 7,2)/2 = <strong>−0,6 А</strong>.</div>
+          </div>
+        `
+      },
+      {
+        id: 14,
+        cat: 'cat1',
+        num: 14,
+        title: 'Баланс мощности в сложных цепях. Бывает ли отрицательна мощность на источниках или приемниках электроэнергии? Если да, то в каком случае?',
+        body: `
+          <p class="mb-2">В любой сложной цепи суммарная мощность всех источников равна суммарной мощности всех приёмников (<span class="font-mono">ΣP_ист = ΣP_потр</span>).</p>
+          <ul class="list-disc pl-5 space-y-2 mb-3">
+            <li><strong>На пассивном приёмнике (резисторе):</strong> мощность <span class="font-mono">P_R = I²·R = U²/R</span> <strong>всегда неотрицательна</strong>, так как энергия необратимо рассеивается в виде тепла.</li>
+            <li><strong>На источнике энергии (ЭДС или тока):</strong> мощность <strong>БЫВАЕТ отрицательной</strong>, если фактический ток протекает <em>противоположно направлению ЭДС</em> (от «+» к «−» внутри источника).</li>
+          </ul>
+          <div class="example-box p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70 text-emerald-900 dark:text-emerald-200 text-xs sm:text-sm">
+            <strong>Физический пример:</strong> в примере выше источник E₃ = 6 В имеет ток I₃ = −0,6 А. Его мощность <span class="font-mono">P_E₃ = 6·(−0,6) = −3,6 Вт</span>. Знак «−» означает, что E₃ работает в <strong>режиме потребителя</strong> (например, аккумулятор на зарядке).
+          </div>
+        `
+      },
+
+      // КАТЕГОРИЯ 2. Цепи переменного тока и электроника (17 вопросов)
+      {
+        id: 15,
+        cat: 'cat2',
+        num: 1,
+        title: 'Дайте определение мгновенного, амплитудного и действующего значения напряжения и тока. Укажите их на временной диаграмме и формулы связи.',
+        body: `
+          <ul class="list-disc pl-5 space-y-1.5 mb-3">
+            <li><strong>Мгновенное значение u(t), i(t)</strong> — значение величины в произвольный момент времени <em>t</em>: <span class="font-mono">u(t) = U_m·sin(ωt + ψ_u)</span>.</li>
+            <li><strong>Амплитудное значение U_m, I_m</strong> — максимальное мгновенное значение за период.</li>
+            <li><strong>Действующее (среднеквадратичное) значение U, I</strong> — значение постоянного тока/напряжения, выделяющего за период на том же резисторе то же количество тепла, что и переменный ток.</li>
+            <li><strong>Среднее по модулю значение:</strong> <span class="font-mono">U_ср = (2/π)·U_m ≈ 0,637·U_m</span>.</li>
+          </ul>
+          <div class="formula-block text-xs sm:text-sm p-3 rounded-xl bg-purple-50 dark:bg-purple-950/50 border border-purple-200 dark:border-purple-800/70 text-purple-900 dark:text-purple-200 space-y-1 mb-3">
+            <div>U = U_m / √2 ≈ 0,707·U_m  |  I = I_m / √2 ≈ 0,707·I_m</div>
+            <div>ω = 2πf = 2π/T (рад/с);  f = 1/T (Гц);  в РФ f = 50 Гц, ω ≈ 314 рад/с</div>
+          </div>
+          <div class="my-3 flex justify-center">
+            <svg viewBox="0 0 360 150" class="w-full max-w-md rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-1">
+              <line x1="25" y1="75" x2="345" y2="75" stroke="currentColor" stroke-width="1.2" class="text-slate-400"/>
+              <line x1="25" y1="15" x2="25" y2="135" stroke="currentColor" stroke-width="1.2" class="text-slate-400"/>
+              <!-- Синусоида -->
+              <path d="M 25 75 Q 65 -5 105 75 T 185 75 T 265 75 T 345 75" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+              <!-- Линия действующего значения -->
+              <line x1="25" y1="47" x2="340" y2="47" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="5,3"/>
+              <!-- Линия амплитуды -->
+              <line x1="25" y1="35" x2="340" y2="35" stroke="#10b981" stroke-width="1.5" stroke-dasharray="2,3"/>
+              <text x="245" y="30" font-size="10" fill="#10b981" font-weight="bold">U_m (амплитуда)</text>
+              <text x="220" y="59" font-size="10" fill="#ef4444" font-weight="bold">U = 0,707·U_m</text>
+              <text x="100" y="92" font-size="10" fill="currentColor" class="text-slate-500">π</text>
+              <text x="180" y="92" font-size="10" fill="currentColor" class="text-slate-500">2π (T)</text>
+            </svg>
+          </div>
+          <div class="exam-tip p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/70 text-amber-900 dark:text-amber-200 text-xs sm:text-sm">
+            <strong>Запомни:</strong> В бытовой розетке <strong>220 В — это действующее значение U</strong>, а амплитудное значение составляет <span class="font-mono">220·√2 ≈ 311 В</span>.
+          </div>
+        `
+      },
+      {
+        id: 16,
+        cat: 'cat2',
+        num: 2,
+        title: 'Виды сопротивлений в цепи синусоидального тока: обозначения, размерности, какими соотношениями связаны.',
+        body: `
+          <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700 mb-3">
+            <table class="w-full text-sm text-left">
+              <thead class="bg-slate-100 dark:bg-slate-800">
+                <tr>
+                  <th class="px-3 py-2 font-semibold">Вид</th>
+                  <th class="px-3 py-2 font-semibold">Обозн. / Ед.</th>
+                  <th class="px-3 py-2 font-semibold">Формула</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+                <tr><td class="px-3 py-2">Активное</td><td class="px-3 py-2">R (Ом)</td><td class="px-3 py-2 font-mono text-xs">R = const (не зависит от f)</td></tr>
+                <tr><td class="px-3 py-2">Индуктивное</td><td class="px-3 py-2">X_L (Ом)</td><td class="px-3 py-2 font-mono text-xs">X_L = ωL = 2πfL</td></tr>
+                <tr><td class="px-3 py-2">Ёмкостное</td><td class="px-3 py-2">X_C (Ом)</td><td class="px-3 py-2 font-mono text-xs">X_C = 1/(ωC) = 1/(2πfC)</td></tr>
+                <tr><td class="px-3 py-2">Реактивное</td><td class="px-3 py-2">X (Ом)</td><td class="px-3 py-2 font-mono text-xs">X = X_L − X_C</td></tr>
+                <tr><td class="px-3 py-2">Полное (импеданс)</td><td class="px-3 py-2">Z (Ом)</td><td class="px-3 py-2 font-mono text-xs">Z = √(R² + (X_L − X_C)²)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="formula-block text-xs sm:text-sm p-3 rounded-xl bg-purple-50 dark:bg-purple-950/50 border border-purple-200 dark:border-purple-800/70 text-purple-900 dark:text-purple-200 space-y-1">
+            <div>Треугольник сопротивлений: R = Z·cosφ,  X = Z·sinφ,  tgφ = (X_L − X_C)/R</div>
+            <div>Проводимости (См, сименс): Y = 1/Z = √(G² + B²),  G = R/Z²,  B = X/Z²</div>
+          </div>
+        `
+      },
+      {
+        id: 17,
+        cat: 'cat2',
+        num: 3,
+        title: 'Частотные характеристики пассивных элементов: указать формулы и графики зависимости сопротивлений от частоты.',
+        body: `
+          <ul class="list-disc pl-5 space-y-1.5 mb-3">
+            <li><strong>Резистор R(f) = const:</strong> горизонтальная прямая, не зависит от частоты.</li>
+            <li><strong>Катушка X_L(f) = 2πfL:</strong> прямая из нуля (при f = 0 равна 0 — короткое замыкание; при f → ∞ стремится к ∞ — разрыв).</li>
+            <li><strong>Конденсатор X_C(f) = 1/(2πfC):</strong> гипербола (при f = 0 равна ∞ — разрыв; при f → ∞ стремится к 0 — короткое замыкание).</li>
+          </ul>
+          <div class="my-3 flex justify-center">
+            <svg viewBox="0 0 340 150" class="w-full max-w-md rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-1">
+              <line x1="30" y1="125" x2="320" y2="125" stroke="currentColor" stroke-width="1.5" class="text-slate-400"/>
+              <line x1="30" y1="125" x2="30" y2="15" stroke="currentColor" stroke-width="1.5" class="text-slate-400"/>
+              <line x1="30" y1="75" x2="310" y2="75" stroke="#1e293b" stroke-width="2.2" class="dark:stroke-slate-200"/>
+              <line x1="30" y1="125" x2="305" y2="20" stroke="#2563eb" stroke-width="2.2"/>
+              <path d="M 48 18 Q 80 100 305 118" fill="none" stroke="#ef4444" stroke-width="2.2"/>
+              <text x="305" y="140" font-size="11" fill="currentColor" class="text-slate-500">f</text>
+              <text x="5" y="25" font-size="10" fill="currentColor" class="text-slate-500">Ом</text>
+              <text x="235" y="68" font-size="10" fill="currentColor" class="dark:fill-slate-200">R = const</text>
+              <text x="220" y="34" font-size="10" fill="#2563eb" font-weight="bold">X_L = 2πfL</text>
+              <text x="65" y="42" font-size="10" fill="#ef4444" font-weight="bold">X_C = 1/(2πfC)</text>
+            </svg>
+          </div>
+          <p class="text-sm">Точка пересечения кривых X_L и X_C соответствует <strong>резонансной частоте f₀ = 1/(2π√LC)</strong>.</p>
+        `
+      },
+      {
+        id: 18,
+        cat: 'cat2',
+        num: 4,
+        title: 'Виды мощности в цепи синусоидального тока: обозначения, размерности, какими соотношениями связаны.',
+        body: `
+          <div class="formula-block text-xs sm:text-sm p-3 rounded-xl bg-purple-50 dark:bg-purple-950/50 border border-purple-200 dark:border-purple-800/70 text-purple-900 dark:text-purple-200 space-y-1 mb-3">
+            <div><strong>Активная (Вт):</strong>    P = U·I·cosφ = I²·R = S·cosφ  (необратимо в тепло/работу)</div>
+            <div><strong>Реактивная (вар):</strong> Q = U·I·sinφ = I²·(X_L − X_C) = S·sinφ  (обмен с L и C)</div>
+            <div><strong>Полная (В·А):</strong>     S = U·I = I²·Z = √(P² + Q²)</div>
+          </div>
+          <p class="text-sm mb-2"><strong>Коэффициент мощности:</strong> <span class="font-mono">cosφ = P / S</span>. Показывает, какая доля полной мощности идёт на полезную работу.</p>
+          <p class="text-sm"><strong>Способы повышения cosφ:</strong> параллельное подключение компенсирующих конденсаторных батарей к индуктивной нагрузке (двигателям), замена недогруженных двигателей и трансформаторов.</p>
+        `
+      },
+      {
+        id: 19,
+        cat: 'cat2',
+        num: 5,
+        title: 'Определение характера нагрузки по углу сдвига фаз на временной и векторной диаграмме. Разность фаз для идеальных R, L, C-элементов. В каком диапазоне может меняться значение угла сдвига фаз, а в каком диапазоне начальные фазы напряжения и тока?',
+        body: `
+          <p class="mb-2">Угол сдвига фаз определяется как разность начальных фаз напряжения и тока: <span class="font-mono">φ = ψ_u − ψ_i</span>.</p>
+          <ul class="list-disc pl-5 space-y-1.5 mb-3">
+            <li><strong>Идеальный R:</strong> φ = 0° (ток и напряжение совпадают по фазе).</li>
+            <li><strong>Идеальный L:</strong> φ = +90° (ток отстаёт от напряжения на 90°).</li>
+            <li><strong>Идеальный C:</strong> φ = −90° (ток опережает напряжение на 90°).</li>
+            <li><strong>Активно-индуктивная (X_L &gt; X_C):</strong> <span class="font-mono">0° &lt; φ &lt; +90°</span> (ток отстаёт).</li>
+            <li><strong>Активно-ёмкостная (X_C &gt; X_L):</strong> <span class="font-mono">−90° &lt; φ &lt; 0°</span> (ток опережает).</li>
+          </ul>
+          <div class="formula-block text-xs sm:text-sm p-3 rounded-xl bg-purple-50 dark:bg-purple-950/50 border border-purple-200 dark:border-purple-800/70 text-purple-900 dark:text-purple-200">
+            Пассивная цепь: φ ∈ [−90°, +90°]  |  Начальные фазы: ψ_u, ψ_i ∈ [−180°, +180°]
+          </div>
+        `
+      },
+      {
+        id: 20,
+        cat: 'cat2',
+        num: 6,
+        title: 'Графический метод расчёта цепей синусоидального тока. Подход к расчёту и основные трудности.',
+        body: `
+          <p class="mb-2"><strong>Подход:</strong> в выбранном масштабе (по току и по напряжению) строят векторную диаграмму или треугольники сопротивлений/мощностей, складывая векторы по правилу параллелограмма или многоугольника. Искомые величины измеряют линейкой и транспортиром или вычисляют по теоремам косинусов/синусов.</p>
+          <ul class="list-disc pl-5 space-y-1 text-sm">
+            <li><strong>Достоинства:</strong> наглядность фазовых соотношений, быстрое понимание характера нагрузки.</li>
+            <li><strong>Основные трудности:</strong> низкая точность из-за графических погрешностей, громоздкость для разветвлённых цепей, необходимость перестраивать весь чертёж при изменении хотя бы одного параметра.</li>
+          </ul>
+        `
+      },
+      {
+        id: 21,
+        cat: 'cat2',
+        num: 7,
+        title: 'Символический метод расчета цепей синусоидального тока. Суть метода (на примере записи токов, напряжений и сопротивлений и мощности).',
+        body: `
+          <p class="mb-2">Позволяет заменить сложные дифференциальные уравнения алгебраическими уравнениями с <strong>комплексными числами</strong> (мнимая единица <span class="font-mono">j = √−1</span>, поворот вектора на +90°).</p>
+          <div class="formula-block text-xs sm:text-sm p-3 rounded-xl bg-purple-50 dark:bg-purple-950/50 border border-purple-200 dark:border-purple-800/70 text-purple-900 dark:text-purple-200 space-y-1">
+            <div>Напряжение/ток: U̇ = U·e^(jψ_u) = U·cosψ_u + j·U·sinψ_u;  İ = I·e^(jψ_i)</div>
+            <div>Сопротивления: Z_R = R;  Z_L = j·ωL = j·X_L;  Z_C = −j/(ωC) = −j·X_C</div>
+            <div>Полное сопротивление: Z̲ = R + j(X_L − X_C) = Z·e^(jφ)</div>
+            <div>Комплексная мощность: S̃ = U̇ · İ* = P + jQ</div>
+          </div>
+        `
+      },
+      {
+        id: 22,
+        cat: 'cat2',
+        num: 8,
+        title: 'Символический метод расчета цепей синусоидального тока. Основные законы электрических цепей в комплексной форме с примерами.',
+        body: `
+          <div class="formula-block text-xs sm:text-sm p-3 rounded-xl bg-purple-50 dark:bg-purple-950/50 border border-purple-200 dark:border-purple-800/70 text-purple-900 dark:text-purple-200 space-y-1 mb-3">
+            <div>Закон Ома: İ = U̇ / Z̲  |  U̇ = İ · Z̲</div>
+            <div>1-й закон Кирхгофа: Σİ_k = 0  |  2-й закон Кирхгофа: ΣĖ_k = Σ(İ_k · Z̲_k)</div>
+          </div>
+          <div class="example-box p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70 text-emerald-900 dark:text-emerald-200 text-xs sm:text-sm">
+            <strong>Числовой пример:</strong> U̇ = 100·e^(j30°) В, Z̲ = 3 + j4 Ом.<br/>
+            Переводим Z̲ в показательную форму: Z = √(3² + 4²) = 5 Ом; φ = arctg(4/3) ≈ 53,1° ⇒ Z̲ = 5·e^(j53,1°).<br/>
+            Ток: İ = (100/5)·e^(j(30° − 53,1°)) = <strong>20·e^(−j23,1°) А</strong>.
+          </div>
+        `
+      },
+      {
+        id: 23,
+        cat: 'cat2',
+        num: 9,
+        title: 'Символический метод расчета цепей синусоидального тока. Особенности определения мощности (формулы).',
+        body: `
+          <p class="mb-2">Для расчёта комплексной мощности обязательно используют <strong>комплексно-сопряжённый ток İ*</strong> (меняется знак мнимой части и угла ψ_i), чтобы в ответе получить разность фаз <span class="font-mono">φ = ψ_u − ψ_i</span>, а не их сумму!</p>
+          <div class="formula-block text-xs sm:text-sm p-3 rounded-xl bg-purple-50 dark:bg-purple-950/50 border border-purple-200 dark:border-purple-800/70 text-purple-900 dark:text-purple-200 space-y-1 mb-3">
+            <div>S̃ = U̇ · İ* = U·I·e^(j(ψ_u − ψ_i)) = U·I·cosφ + j·U·I·sinφ = P + jQ</div>
+            <div>Также: S̃ = I² · Z̲ = I²·R + j·I²·(X_L − X_C)</div>
+            <div>P = Re(S̃) (Вт),  Q = Im(S̃) (вар),  S = |S̃| (В·А)</div>
+          </div>
+          <div class="example-box p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/70 text-emerald-900 dark:text-emerald-200 text-xs sm:text-sm">
+            <strong>Пример:</strong> I = 20 А, Z̲ = 3 + j4 Ом ⇒ S̃ = 20²·(3 + j4) = <strong>1200 + j1600 В·А</strong>. Значит P = 1200 Вт, Q = 1600 вар, S = 2000 В·А.
+          </div>
+        `
+      },
+      {
+        id: 24,
+        cat: 'cat2',
+        num: 10,
+        title: 'Резонанс напряжений: условие возникновения, свойства, применение.',
+        body: `
+          <p class="mb-2">Возникает в <strong>последовательной RLC-цепи</strong> при равенстве индуктивного и ёмкостного сопротивлений: <span class="font-mono">X_L = X_C (ω₀L = 1/(ω₀C))</span>.</p>
+          <div class="formula-block text-xs sm:text-sm p-3 rounded-xl bg-purple-50 dark:bg-purple-950/50 border border-purple-200 dark:border-purple-800/70 text-purple-900 dark:text-purple-200 space-y-1 mb-3">
+            <div>Формула Томсона: ω₀ = 1/√(LC)  |  f₀ = 1 / (2π√(LC))</div>
+            <div>Характеристическое сопротивление: ρ = √(L/C)  |  Добротность: Q = ρ/R</div>
+          </div>
+          <ul class="list-disc pl-5 space-y-1 text-sm">
+            <li><strong>Свойства:</strong> Z минимально и равно R; ток максимален (I₀ = U/R); φ = 0; напряжения U_L и U_C равны, противоположны по фазе и равны <span class="font-mono">Q·U</span> (могут во много раз превышать напряжение сети).</li>
+            <li><strong>Применение:</strong> входные колебательные контуры радиоприёмников, частотные фильтры. В силовых сетях опасен пробоем изоляции!</li>
+          </ul>
+        `
+      },
+      {
+        id: 25,
+        cat: 'cat2',
+        num: 11,
+        title: 'Резонанс токов: условие возникновения, свойства, применение.',
+        body: `
+          <p class="mb-2">Возникает в <strong>параллельном колебательном LC-контуре</strong> при равенстве реактивных проводимостей: <span class="font-mono">B_L = B_C</span> (для идеальных элементов условие совпадает с <span class="font-mono">ω₀L = 1/(ω₀C)</span>).</p>
+          <ul class="list-disc pl-5 space-y-1.5 text-sm">
+            <li><strong>Свойства:</strong> полная проводимость минимальна (эквивалентное сопротивление контура максимально); общий ток из сети минимален (I₀ = U·G) и совпадает по фазе с напряжением (φ = 0); токи в ветвях с L и C равны по величине, противоположны по фазе и могут значительно превышать общий ток.</li>
+            <li><strong>Применение:</strong> компенсация реактивной мощности (повышение cosφ промышленных установок), генераторы и избирательные фильтры.</li>
+          </ul>
+        `
+      },
+      {
+        id: 26,
+        cat: 'cat2',
+        num: 12,
+        title: 'Что называется трехфазной системой ЭДС? Какими свойствами обладает симметричная трехфазная система? В чём основные преимущества трехфазного тока перед однофазным при передаче и распределении электроэнергии?',
+        body: `
+          <p class="mb-2"><strong>Трёхфазная система ЭДС</strong> — совокупность трёх синусоидальных ЭДС одной частоты, сдвинутых относительно друг друга по фазе на <strong>120° (2π/3)</strong>.</p>
+          <div class="formula-block text-xs sm:text-sm p-3 rounded-xl bg-purple-50 dark:bg-purple-950/50 border border-purple-200 dark:border-purple-800/70 text-purple-900 dark:text-purple-200 space-y-1 mb-3">
+            <div>e_A = E_m·sin(ωt);  e_B = E_m·sin(ωt − 120°);  e_C = E_m·sin(ωt + 120°)</div>
+            <div>Свойство симметричной системы: e_A + e_B + e_C = 0 (в любой момент)</div>
+          </div>
+          <p class="text-sm"><strong>Преимущества перед однофазной:</strong> значительная экономия провода на линиях передач; получение двух рабочих напряжений (фазного и линейного, например 220/380 В); простое создание вращающегося магнитного поля для дешёвых и надёжных асинхронных электродвигателей; равномерная передача мощности.</p>
+        `
+      },
+      {
+        id: 27,
+        cat: 'cat2',
+        num: 13,
+        title: 'Каковы основные особенности соединения потребителей «звездой»? Как соотносятся линейные и фазные напряжения и токи при симметричной нагрузке? В чём назначение нулевого провода?',
+        body: `
+          <p class="mb-2">Концы всех трёх фаз (X, Y, Z) соединяют в общую точку — <strong>нейтраль (N)</strong>, а начала подключают к линейным проводам A, B, C.</p>
+          <div class="formula-block text-xs sm:text-sm p-3 rounded-xl bg-purple-50 dark:bg-purple-950/50 border border-purple-200 dark:border-purple-800/70 text-purple-900 dark:text-purple-200 mb-3">
+            Симметричная нагрузка: I_л = I_ф  |  U_л = √3 · U_ф ≈ 1,732 · U_ф
+          </div>
+          <p class="text-sm"><strong>Назначение нулевого (нейтрального) провода:</strong> при <em>несимметричной нагрузке</em> он выравнивает фазные напряжения на потребителях, предотвращая <strong>смещение нейтрали и перекос фаз</strong>. Ток в нулевом проводе равен <span class="font-mono">İ_N = İ_A + İ_B + İ_C</span> (при симметричной нагрузке <span class="font-mono">I_N = 0</span>).</p>
+          <div class="exam-tip mt-3 p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/70 text-amber-900 dark:text-amber-200 text-xs sm:text-sm">
+            <strong>Важно:</strong> При <em>обрыве нулевого провода</em> в несимметричной сети на слабо нагруженной фазе напряжение может возрасти почти до линейного (380 В), что выведет приборы из строя.
+          </div>
+        `
+      },
+      {
+        id: 28,
+        cat: 'cat2',
+        num: 14,
+        title: 'Каковы основные особенности соединения потребителей «треугольником»? Как соотносятся линейные и фазные напряжения и токи? Можно ли подключить нулевой провод?',
+        body: `
+          <p class="mb-2">Конец первой фазы соединяют с началом второй, конец второй — с началом третьей, конец третьей — с началом первой, образуя замкнутый контур.</p>
+          <div class="formula-block text-xs sm:text-sm p-3 rounded-xl bg-purple-50 dark:bg-purple-950/50 border border-purple-200 dark:border-purple-800/70 text-purple-900 dark:text-purple-200 mb-3">
+            U_л = U_ф  |  При симметричной нагрузке: I_л = √3 · I_ф
+          </div>
+          <p class="text-sm"><strong>Можно ли подключить нулевой провод?</strong> <strong>НЕТ</strong>, так как при соединении «треугольником» отсутствует общая нейтральная точка N.</p>
+        `
+      },
+      {
+        id: 29,
+        cat: 'cat2',
+        num: 15,
+        title: 'Трёхфазные цепи. Формулы мощности для симметричных и несимметричных цепей. Варианты подключения ваттметров.',
+        body: `
+          <div class="formula-block text-xs sm:text-sm p-3 rounded-xl bg-purple-50 dark:bg-purple-950/50 border border-purple-200 dark:border-purple-800/70 text-purple-900 dark:text-purple-200 space-y-1 mb-3">
+            <div><strong>Несимметричная:</strong> P = P_A + P_B + P_C = Σ(U_ф·I_ф·cosφ_ф);  Q = ΣQ_ф;  S = √(P² + Q²)</div>
+            <div><strong>Симметричная:</strong> P = 3·U_ф·I_ф·cosφ = √3·U_л·I_л·cosφ;  Q = √3·U_л·I_л·sinφ;  S = √3·U_л·I_л</div>
+          </div>
+          <ul class="list-disc pl-5 space-y-1 text-sm">
+            <li><strong>1 ваттметр:</strong> только для симметричной нагрузки (P = 3·P_W).</li>
+            <li><strong>2 ваттметра (схема Арона):</strong> для трёхпроводной сети (без нулевого провода) при любой нагрузке (<span class="font-mono">P = P₁ + P₂</span>).</li>
+            <li><strong>3 ваттметра:</strong> универсальный метод для четырёхпроводной сети при любой нагрузке (<span class="font-mono">P = P₁ + P₂ + P₃</span>).</li>
+          </ul>
+        `
+      },
+      {
+        id: 30,
+        cat: 'cat2',
+        num: 16,
+        title: 'Чем отличаются собственные и примесные полупроводники? Объясните физические процессы в р-п переходе при прямом и обратном включении. Приведите примеры УГО основных элементов электроники и их ВАХ.',
+        body: `
+          <ul class="list-disc pl-5 space-y-1.5 mb-3">
+            <li><strong>Собственные полупроводники</strong> (чистые Si, Ge): концентрации электронов и дырок равны (<span class="font-mono">n = p</span>).</li>
+            <li><strong>Примесные полупроводники:</strong> добавляют донорные примеси (P, As) → избыток электронов (<strong>n-тип</strong>); акцепторные примеси (B, In) → избыток дырок (<strong>p-тип</strong>).</li>
+            <li><strong>p-n переход:</strong> из-за диффузии основных носителей на границе образуется обеднённый (запирающий) слой с внутренним полем.</li>
+            <li><strong>Прямое включение (+ к p, − к n):</strong> внешнее поле ослабляет внутреннее, потенциальный барьер снижается, слой сужается — идёт большой прямой ток.</li>
+            <li><strong>Обратное включение (− к p, + к n):</strong> внешнее поле усиливает внутреннее, слой расширяется — течёт лишь очень малый обратный ток утечки неосновных носителей.</li>
+            <li><strong>Основные элементы и УГО:</strong> диод (треугольник + черта), стабилитрон (на катоде изогнутая черта), светодиод (две стрелки наружу), биполярный транзистор (Б, К, Э со стрелкой), полевой транзистор (З, С, И).</li>
+          </ul>
+        `
+      },
+      {
+        id: 31,
+        cat: 'cat2',
+        num: 17,
+        title: 'Что такое полупроводниковый диод? Объясните его вольт-амперную характеристику, основные параметры и области применения. Чем отличается стабилитрон от обычного выпрямительного диода?',
+        body: `
+          <p class="mb-2"><strong>Полупроводниковый диод</strong> — электронный прибор с одним p-n переходом и двумя выводами (анод и катод), обладающий односторонней проводимостью.</p>
+          <ul class="list-disc pl-5 space-y-1.5 mb-3">
+            <li><strong>ВАХ:</strong> на прямой ветви после превышения порогового напряжения <span class="font-mono">U_пор ≈ 0,6–0,7 В</span> (Si) или <span class="font-mono">0,2–0,3 В</span> (Ge) ток резко растёт. На обратной ветви ток мал (I_обр) до наступления пробоя при U_проб.</li>
+            <li><strong>Основные параметры:</strong> I_пр.макс, U_обр.макс, U_пр, I_обр.</li>
+            <li><strong>Области применения:</strong> выпрямители AC→DC, защита от переполюсовки, ограничители и детекторы.</li>
+            <li><strong>Отличие стабилитрона от обычного диода:</strong> обычный диод работает на прямой ветви (пробой его разрушает). Стабилитрон специально рассчитан на работу на обратной ветви в режиме <strong>обратимого электрического пробоя</strong>, где напряжение практически не меняется (<span class="font-mono">U_ст ≈ const</span>) при сильном изменении тока — это используется для стабилизации напряжения.</li>
+          </ul>
+          <div class="my-3 flex justify-center">
+            <svg viewBox="0 0 320 150" class="w-full max-w-md rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-1">
+              <line x1="20" y1="85" x2="300" y2="85" stroke="currentColor" stroke-width="1.2" class="text-slate-400"/>
+              <line x1="200" y1="15" x2="200" y2="140" stroke="currentColor" stroke-width="1.2" class="text-slate-400"/>
+              <!-- Прямая ветвь -->
+              <path d="M 200 85 L 235 84 Q 250 82 260 20" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+              <!-- Обратная ветвь (стабилитрон) -->
+              <path d="M 200 85 L 85 87 Q 65 89 58 135" fill="none" stroke="#ef4444" stroke-width="2.5"/>
+              <text x="232" y="102" font-size="10" fill="#2563eb" font-weight="bold">U_пор (0,7 В)</text>
+              <text x="38" y="75" font-size="10" fill="#ef4444" font-weight="bold">U_ст / U_проб</text>
+              <text x="292" y="98" font-size="10" fill="currentColor" class="text-slate-500">U</text>
+              <text x="206" y="22" font-size="10" fill="currentColor" class="text-slate-500">I</text>
+            </svg>
+          </div>
+        `
+      }
+    ];
+
+    const STORAGE_KEY_PROGRESS = 'oeiel_learned_ids_v1';
+    const STORAGE_KEY_THEME = 'oeiel_theme_v1';
+    const STORAGE_KEY_WATCH_MODE = 'oeiel_watch_mode_v1';
+    const STORAGE_KEY_WATCH_INDEX = 'oeiel_watch_index_v1';
+
+    let currentFilter = 'all';
+    let learnedIds = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY_PROGRESS) || '[]'));
+    let isWatchMode = false;
+    let watchIndex = Math.max(0, Number(localStorage.getItem(STORAGE_KEY_WATCH_INDEX) || '0'));
+
+    const container = document.getElementById('questions-container');
+    const emptyState = document.getElementById('empty-state');
+    const searchInput = document.getElementById('search-input');
+    const progressText = document.getElementById('progress-text');
+    const progressBar = document.getElementById('progress-bar');
+
+    // Элементы режима часов
+    const watchCounter = document.getElementById('watch-counter');
+    const watchBadge = document.getElementById('watch-badge');
+    const watchTitle = document.getElementById('watch-title');
+    const watchBody = document.getElementById('watch-body');
+    const watchLearnedBtn = document.getElementById('watch-learned-btn');
+    const watchScrollArea = document.getElementById('watch-scroll-area');
+    const watchPrevBtn = document.getElementById('watch-prev-btn');
+    const watchNextBtn = document.getElementById('watch-next-btn');
+    const watchExitBtn = document.getElementById('watch-exit-btn');
+    const watchModeToggle = document.getElementById('watch-mode-toggle');
+    function saveProgress() {
+      localStorage.setItem(STORAGE_KEY_PROGRESS, JSON.stringify([...learnedIds]));
+      const count = learnedIds.size;
+      const total = QUESTIONS.length;
+      progressText.textContent = `Выучено: ${count} / ${total}`;
+      progressBar.style.width = `${Math.round((count / total) * 100)}%`;
     }
-  }, 1000);
-}
 
-function updateExamCountdown() {
-  const el = document.getElementById("examCountdown");
-  if (!el) return;
-  const now = new Date();
-  // 21 декабря 09:00 МСК (UTC+3 = 06:00 UTC)
-  let target = new Date(Date.UTC(now.getUTCFullYear(), 11, 21, 6, 0, 0));
-  if (now >= target) {
-    el.textContent = "Экзамен идёт / завершён";
-    return;
-  }
-  const diff = target - now;
-  const d = Math.floor(diff / 86400000);
-  const h = Math.floor((diff % 86400000) / 3600000);
-  const m = Math.floor((diff % 3600000) / 60000);
-  const s = Math.floor((diff % 60000) / 1000);
-  el.textContent = `${d}д ${String(h).padStart(2,"0")}:${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
-}
-setInterval(updateExamCountdown, 1000);
-
-// ==================== РЕЖИМ ДЛЯ ЧАСОВ ====================
-function getWatchList() {
-  if (state.watchTab === "sec1") return SEC1_CARDS;
-  if (state.watchTab === "sec2") return SEC2_CARDS;
-  if (state.watchTab === "formulas") return FORMULAS;
-  if (state.watchTab === "tasks") return TASKS;
-  if (state.watchTab === "ticket") {
-    if (!currentTicket) generateTicket();
-    return [currentTicket.q1, currentTicket.q2, currentTicket.t];
-  }
-  return SEC1_CARDS;
-}
-
-function renderWatch() {
-  const list = getWatchList();
-  if (state.watchIndex >= list.length) state.watchIndex = 0;
-  if (state.watchIndex < 0) state.watchIndex = list.length - 1;
-  const item = list[state.watchIndex];
-
-  document.documentElement.style.setProperty("--watch-font", state.watchFont + "px");
-  document.querySelectorAll("#watchTabs button").forEach(b => b.classList.toggle("active", b.dataset.wtab === state.watchTab));
-
-  document.getElementById("watchCardCode").textContent = `${item.code}  (${state.watchIndex + 1}/${list.length})`;
-  document.getElementById("watchCardTitle").textContent = item.title;
-  document.getElementById("watchCardContent").innerHTML = item.body
-    ? item.body
-    : `<p><b>Условие:</b> ${item.q}</p><div class="note"><strong>Ответ:</strong>${item.a}</div>`;
-
-  const learnBtn = document.getElementById("watchLearnBtn");
-  learnBtn.textContent = state.learned[item.id] ? "✓ Выучено" : "○ Знаю";
-  learnBtn.style.borderColor = state.learned[item.id] ? "#5ce092" : "#333";
-  window.scrollTo({ top: 0, behavior: "smooth" });
-}
-
-function setWatchMode(on) {
-  document.body.classList.toggle("watch-mode", on);
-  if (on) renderWatch();
-  else stopAutoScroll();
-}
-
-function stopAutoScroll() {
-  clearInterval(autoScrollTimer);
-  autoScrollTimer = null;
-  document.getElementById("watchAutoBtn").textContent = "▶ Авто";
-}
-
-// ==================== СОБЫТИЯ ====================
-document.getElementById("tabNav").addEventListener("click", e => {
-  if (e.target.tagName === "BUTTON") {
-    state.tab = e.target.dataset.tab;
-    render();
-  }
-});
-
-document.getElementById("searchInput").addEventListener("input", e => {
-  state.search = e.target.value;
-  render();
-});
-
-document.getElementById("expandAllBtn").addEventListener("click", () => {
-  document.querySelectorAll("#contentArea .card").forEach(c => c.classList.add("open"));
-});
-
-document.getElementById("collapseAllBtn").addEventListener("click", () => {
-  document.querySelectorAll("#contentArea .card").forEach(c => c.classList.remove("open"));
-});
-
-document.getElementById("onlyUnlearnedBtn").addEventListener("click", () => {
-  state.onlyUnlearned = !state.onlyUnlearned;
-  render();
-});
-
-document.getElementById("themeToggleBtn").addEventListener("click", () => {
-  state.theme = state.theme === "dark" ? "light" : "dark";
-  applyTheme();
-});
-
-document.getElementById("watchToggleBtn").addEventListener("click", () => setWatchMode(true));
-document.getElementById("watchExitBtn").addEventListener("click", () => setWatchMode(false));
-
-document.getElementById("watchTabs").addEventListener("click", e => {
-  if (e.target.tagName === "BUTTON") {
-    state.watchTab = e.target.dataset.wtab;
-    state.watchIndex = 0;
-    renderWatch();
-  }
-});
-
-document.getElementById("watchPrevBtn").addEventListener("click", () => { state.watchIndex--; renderWatch(); });
-document.getElementById("watchNextBtn").addEventListener("click", () => { state.watchIndex++; renderWatch(); });
-
-document.getElementById("watchFontPlus").addEventListener("click", () => {
-  state.watchFont = Math.min(26, state.watchFont + 1);
-  localStorage.setItem("igigg_watch_font", state.watchFont);
-  document.documentElement.style.setProperty("--watch-font", state.watchFont + "px");
-});
-document.getElementById("watchFontMinus").addEventListener("click", () => {
-  state.watchFont = Math.max(12, state.watchFont - 1);
-  localStorage.setItem("igigg_watch_font", state.watchFont);
-  document.documentElement.style.setProperty("--watch-font", state.watchFont + "px");
-});
-
-document.getElementById("watchLearnBtn").addEventListener("click", () => {
-  const item = getWatchList()[state.watchIndex];
-  if (item && item.id) {
-    state.learned[item.id] = !state.learned[item.id];
-    saveLearned();
-    renderWatch();
-  }
-});
-
-document.getElementById("watchAutoBtn").addEventListener("click", () => {
-  if (autoScrollTimer) {
-    stopAutoScroll();
-  } else {
-    document.getElementById("watchAutoBtn").textContent = "⏸ Стоп";
-    autoScrollTimer = setInterval(() => {
-      state.watchIndex++;
-      renderWatch();
-    }, 9000);
-  }
-});
-
-document.getElementById("watchWakeBtn").addEventListener("click", async () => {
-  const btn = document.getElementById("watchWakeBtn");
-  try {
-    if (!wakeLock && "wakeLock" in navigator) {
-      wakeLock = await navigator.wakeLock.request("screen");
-      btn.textContent = "💡 Вкл";
-      wakeLock.addEventListener("release", () => { wakeLock = null; btn.textContent = "💡 Не гасить"; });
-    } else if (wakeLock) {
-      await wakeLock.release();
-      wakeLock = null;
-      btn.textContent = "💡 Не гасить";
-    } else {
-      btn.textContent = "💡 Нет API";
+    function stripHtml(html) {
+      const div = document.createElement('div');
+      div.innerHTML = html;
+      return div.textContent || div.innerText || '';
     }
-  } catch (err) {
-    btn.textContent = "💡 Ошибка";
-  }
-});
 
-// Старт
-applyTheme();
-updateProgress();
-render();
+    function renderQuestions() {
+      const query = searchInput.value.trim().toLowerCase();
+      container.innerHTML = '';
 
-// Авто-включение режима часов по ?watch=1 или ширине <= 420px
-const params = new URLSearchParams(window.location.search);
-if (params.get("watch") === "1" || window.innerWidth <= 420) {
-  setWatchMode(true);
-}
-</script>
+      const filtered = QUESTIONS.filter((q) => {
+        if (currentFilter !== 'all' && q.cat !== currentFilter) return false;
+        if (!query) return true;
+        const haystack = `${q.num} ${q.title} ${stripHtml(q.body)}`.toLowerCase();
+        return haystack.includes(query);
+      });
+
+      if (filtered.length === 0) {
+        emptyState.classList.remove('hidden');
+        return;
+      }
+      emptyState.classList.add('hidden');
+
+      filtered.forEach((q) => {
+        const isLearned = learnedIds.has(q.id);
+        const badgeClass = q.cat === 'cat1'
+          ? 'bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300'
+          : 'bg-purple-100 text-purple-700 dark:bg-purple-900/50 dark:text-purple-300';
+        const badgeText = q.cat === 'cat1' ? 'Кат. 1 · DC' : 'Кат. 2 · AC / Эл.';
+
+        const card = document.createElement('article');
+        card.className = `accordion-item rounded-2xl bg-white dark:bg-slate-900 border ${isLearned ? 'border-emerald-300 dark:border-emerald-800/80' : 'border-slate-200 dark:border-slate-800'} shadow-sm transition-colors`;
+        if (query) card.classList.add('open');
+
+        card.innerHTML = `
+          <div class="flex items-start gap-3 p-4 cursor-pointer select-none card-header">
+            <div class="flex flex-col items-center shrink-0 pt-0.5">
+              <span class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold text-sm flex items-center justify-center">
+                ${q.num}
+              </span>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                <span class="px-2 py-0.5 rounded-lg text-[11px] font-semibold ${badgeClass}">${badgeText}</span>
+                ${isLearned ? '<span class="px-2 py-0.5 rounded-lg text-[11px] font-semibold bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300">Выучено</span>' : ''}
+              </div>
+              <h2 class="text-sm sm:text-base font-semibold text-slate-900 dark:text-slate-100 leading-snug">
+                ${q.title}
+              </h2>
+            </div>
+            <svg class="chevron w-5 h-5 text-slate-400 shrink-0 mt-1 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </div>
+          <div class="accordion-content">
+            <div class="accordion-inner">
+              <div class="px-4 pb-4 pt-1 border-t border-slate-100 dark:border-slate-800 text-sm text-slate-700 dark:text-slate-300 leading-relaxed space-y-3">
+                <div class="pt-3">${q.body}</div>
+                <div class="pt-2 flex items-center justify-end border-t border-slate-100 dark:border-slate-800/80">
+                  <label class="inline-flex items-center gap-2 cursor-pointer text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 transition">
+                    <input type="checkbox" class="learned-checkbox w-4 h-4 rounded accent-emerald-600" data-id="${q.id}" ${isLearned ? 'checked' : ''} />
+                    <span>Выучено</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+
+        card.querySelector('.card-header').addEventListener('click', () => {
+          card.classList.toggle('open');
+        });
+
+        card.querySelector('.learned-checkbox').addEventListener('change', (e) => {
+          const id = Number(e.target.dataset.id);
+          if (e.target.checked) {
+            learnedIds.add(id);
+          } else {
+            learnedIds.delete(id);
+          }
+          saveProgress();
+          const wasOpen = card.classList.contains('open');
+          renderQuestions();
+          if (wasOpen) {
+            // Сохраняем открытым элемент с тем же data-id
+            const cb = container.querySelector(`.learned-checkbox[data-id="${id}"]`);
+            if (cb) cb.closest('.accordion-item').classList.add('open');
+          }
+        });
+
+        container.appendChild(card);
+      });
+    }
+
+    // Фильтрация по вкладкам
+    document.querySelectorAll('.filter-tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentFilter = btn.dataset.filter;
+        document.querySelectorAll('.filter-tab').forEach((b) => {
+          b.className = 'filter-tab px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700';
+        });
+        btn.className = 'filter-tab px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition bg-blue-600 text-white';
+        renderQuestions();
+      });
+    });
+
+    // Живой поиск
+    searchInput.addEventListener('input', renderQuestions);
+
+    // Развернуть / Свернуть все
+    document.getElementById('expand-all').addEventListener('click', () => {
+      document.querySelectorAll('.accordion-item').forEach((el) => el.classList.add('open'));
+    });
+    document.getElementById('collapse-all').addEventListener('click', () => {
+      document.querySelectorAll('.accordion-item').forEach((el) => el.classList.remove('open'));
+    });
+
+    // =====================================================================
+    // ЛОГИКА РЕЖИМА ДЛЯ ЧАСОВ
+    // =====================================================================
+    function getWatchFilteredQuestions() {
+      if (currentFilter === 'all') return QUESTIONS;
+      return QUESTIONS.filter((q) => q.cat === currentFilter);
+    }
+
+    function updateFilterButtonsUI() {
+      // Синхронизация кнопок в основном режиме
+      document.querySelectorAll('.filter-tab').forEach((b) => {
+        if (b.dataset.filter === currentFilter) {
+          b.className = 'filter-tab px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition bg-blue-600 text-white';
+        } else {
+          b.className = 'filter-tab px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700';
+        }
+      });
+      // Синхронизация кнопок в режиме часов
+      document.querySelectorAll('.watch-filter-btn').forEach((b) => {
+        if (b.dataset.watchFilter === currentFilter) {
+          b.className = 'watch-filter-btn flex-1 py-1 rounded-full text-[11px] font-semibold bg-blue-600 text-white transition';
+        } else {
+          b.className = 'watch-filter-btn flex-1 py-1 rounded-full text-[11px] font-semibold bg-neutral-900 text-neutral-300 border border-neutral-800 transition';
+        }
+      });
+    }
+
+    function renderWatchQuestion() {
+      const list = getWatchFilteredQuestions();
+      if (list.length === 0) return;
+
+      if (watchIndex >= list.length) watchIndex = 0;
+      if (watchIndex < 0) watchIndex = list.length - 1;
+
+      const q = list[watchIndex];
+      const isLearned = learnedIds.has(q.id);
+
+      localStorage.setItem(STORAGE_KEY_WATCH_INDEX, String(watchIndex));
+
+      watchCounter.textContent = `${watchIndex + 1} / ${list.length}`;
+      watchBadge.textContent = q.cat === 'cat1' ? `Кат. 1 · №${q.num}` : `Кат. 2 · №${q.num}`;
+      watchTitle.textContent = `${q.num}. ${q.title}`;
+      watchBody.innerHTML = q.body;
+
+      if (isLearned) {
+        watchLearnedBtn.textContent = '✓ Выучено';
+        watchLearnedBtn.className = 'w-full py-3 rounded-2xl text-sm font-bold border transition flex items-center justify-center gap-2 bg-emerald-600 text-white border-emerald-500';
+      } else {
+        watchLearnedBtn.textContent = 'Отметить «Выучено»';
+        watchLearnedBtn.className = 'w-full py-3 rounded-2xl text-sm font-bold border transition flex items-center justify-center gap-2 bg-neutral-900 text-neutral-100 border-neutral-700 hover:bg-neutral-800';
+      }
+
+      watchScrollArea.scrollTop = 0;
+      updateFilterButtonsUI();
+    }
+
+    function setWatchMode(enabled) {
+      isWatchMode = Boolean(enabled);
+      document.body.classList.toggle('watch-mode', isWatchMode);
+      localStorage.setItem(STORAGE_KEY_WATCH_MODE, isWatchMode ? '1' : '0');
+      if (isWatchMode) {
+        renderWatchQuestion();
+      } else {
+        updateFilterButtonsUI();
+        renderQuestions();
+      }
+    }
+
+    // Автоопределение маленького экрана / круглых часов при первом запуске
+    function initWatchMode() {
+      const savedMode = localStorage.getItem(STORAGE_KEY_WATCH_MODE);
+      if (savedMode !== null) {
+        setWatchMode(savedMode === '1');
+      } else {
+        const isSmallScreen = window.innerWidth <= 420 && window.innerHeight <= 520;
+        setWatchMode(isSmallScreen);
+      }
+    }
+
+    watchModeToggle.addEventListener('click', () => setWatchMode(true));
+    watchExitBtn.addEventListener('click', () => setWatchMode(false));
+
+    watchPrevBtn.addEventListener('click', () => {
+      watchIndex -= 1;
+      renderWatchQuestion();
+    });
+
+    watchNextBtn.addEventListener('click', () => {
+      watchIndex += 1;
+      renderWatchQuestion();
+    });
+
+    watchLearnedBtn.addEventListener('click', () => {
+      const list = getWatchFilteredQuestions();
+      const q = list[watchIndex];
+      if (!q) return;
+      if (learnedIds.has(q.id)) {
+        learnedIds.delete(q.id);
+      } else {
+        learnedIds.add(q.id);
+      }
+      saveProgress();
+      renderWatchQuestion();
+    });
+
+    document.querySelectorAll('.watch-filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentFilter = btn.dataset.watchFilter;
+        watchIndex = 0;
+        renderWatchQuestion();
+      });
+    });
+
+    // Инициализация
+    initTheme();
+    saveProgress();
+    renderQuestions();
+    initWatchMode();
+  </script>
 </body>
 </html>
